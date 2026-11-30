@@ -3,8 +3,6 @@
  * 接口路由汇总，统一以 /api 为前缀
  */
 const express = require('express');
-const meng_newsController = require('../controllers/meng_newsController');
-const meng_galleryController = require('../controllers/meng_galleryController');
 const meng_dbController = require('../controllers/meng_dbController');
 
 const meng_router = express.Router();
@@ -16,11 +14,5 @@ meng_router.get('/health', (req, res) => {
 
 // 数据库连接测试
 meng_router.post('/db/test', meng_dbController.meng_testConnection);
-
-// 科技新闻列表
-meng_router.get('/news', meng_newsController.meng_getNewsList);
-
-// 图文列表
-meng_router.get('/gallery', meng_galleryController.meng_getGalleryList);
 
 module.exports = meng_router;

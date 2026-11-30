@@ -92,3 +92,21 @@ SELECT COUNT(*) FROM meng_gallery;  -- 8
 | --- | --- | --- |
 | meng_news | 科技新闻 | 10 条 |
 | meng_gallery | 图文列表 | 8 条 |
+
+---
+
+## 2026-11-30 16:30 删除科技新闻表与图文列表表
+
+说明：按需求删除（五）（六）相关数据表，库 `meng_tech` 保留，当前不含任何业务表。
+
+执行的 SQL：
+
+```sql
+USE meng_tech;
+DROP TABLE IF EXISTS meng_news;
+DROP TABLE IF EXISTS meng_gallery;
+SHOW TABLES;   -- 结果为空
+```
+
+执行结果：`meng_news`、`meng_gallery` 已删除，`meng_tech` 库中无表。
+

@@ -92,3 +92,20 @@
 
 - 执行结果：完成 git 仓库初始化与 .gitignore；backend（Express + MVC + mysql2，端口 222）与 frontend（css/js/fonts/images）骨架及依赖安装；数据库 meng_tech 建表并写入 10 条新闻、8 条图文；4 个 /api 接口；首页 index.html（canvas 粒子动画 + 导航）、database.html、news.html、gallery.html；readme.md 与 run_backend.bat。
 
+---
+
+## 记录 4
+
+- 时间：2026-11-30 16:28
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+五）完成科技新闻列表页面，新闻的数据存在数据库表里。网页显示后端接口链接和数据内容。
+（六）完成图文列表，图片可以使用网络图片或创建图片，创建一个新的表，网页显示后端接口链接和数据内容。。
+五六的内容删除一下
+```
+
+- 执行结果：按确认的删除范围回滚（五）（六）：删除 news.html、gallery.html 及对应 js 与配图；删除 /api/news、/api/gallery 接口及控制器、模型；DROP 表 meng_news、meng_gallery；同步清理首页与 database.html 的导航入口及 readme.md 说明。
+
+

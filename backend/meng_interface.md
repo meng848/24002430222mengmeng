@@ -177,3 +177,16 @@ GET http://localhost:222/api/gallery?meng_category=智慧城市
 ```json
 { "code": 1, "msg": "图文列表查询失败：具体错误信息", "data": {} }
 ```
+
+---
+
+## 2026-11-30 16:30 | 删除接口：GET /api/news、GET /api/gallery
+
+- 说明：按需求删除（五）（六）相关内容，同时移除科技新闻与图文列表接口及其控制器、数据模型。
+- 当前保留接口：`GET /api/health`、`POST /api/db/test`。
+- 访问已删除接口的返回（由全局兜底处理）：
+
+```json
+{ "code": 404, "msg": "请求地址不存在：/api/news", "data": {} }
+```
+

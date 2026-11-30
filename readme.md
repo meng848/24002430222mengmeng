@@ -3,7 +3,7 @@
 - 学号：24002430222
 - 姓名：孟梦
 
-科技新闻聚合与图文展示项目：后端 Node.js + Express（RESTful + MVC），前端原生 HTML/CSS/JavaScript，数据库 MySQL。
+科技资讯站项目：后端 Node.js + Express（RESTful + MVC），前端原生 HTML/CSS/JavaScript，数据库 MySQL。
 
 ## 目录结构
 
@@ -15,12 +15,9 @@
 │   ├── fonts/           iconfont 图标文件（可选）
 │   ├── images/          本地 SVG 配图
 │   ├── index.html       首页（canvas 背景动画 + 页面导航）
-│   ├── database.html    数据库连接测试
-│   ├── news.html        科技新闻列表
-│   └── gallery.html     图文列表
+│   └── database.html    数据库连接测试
 ├── backend/             Node.js + Express 后端
 │   ├── config/          数据库连接池
-│   ├── models/          数据模型
 │   ├── controllers/     控制器
 │   ├── routes/          接口路由（/api 前缀）
 │   ├── app.js           服务入口（端口 0222）
@@ -62,7 +59,5 @@ DB_NAME=meng_tech
 | --- | --- | --- |
 | GET | /api/health | 服务健康检查 |
 | POST | /api/db/test | 数据库连接测试 |
-| GET | /api/news | 科技新闻列表（meng_news） |
-| GET | /api/gallery | 图文列表（meng_gallery） |
 
 统一响应格式：`{ "code": 0, "msg": "提示信息", "data": {} }`，`code = 0` 表示成功。
