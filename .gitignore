@@ -15,3 +15,6 @@ Thumbs.db
 # 运行时日志
 *.log
 logs/
+
+# 编辑器生成的页面分享缓存
+.trae-html-share-packages/
