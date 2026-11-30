@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" role="img" aria-label="绿色能源">
+  <defs>
+    <linearGradient id="meng_g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <radialGradient id="meng_r" cx="72%" cy="18%" r="78%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="420" fill="url(#meng_g)"/>
+  <rect width="640" height="420" fill="url(#meng_r)"/>
+  <circle cx="524.8" cy="84" r="126" fill="#ffffff" fill-opacity="0.16"/>
+  <circle cx="96" cy="357" r="92.4" fill="#ffffff" fill-opacity="0.1"/>
+  <path d="M0 302.4 Q 192 235.20000000000002 358.40000000000003 310.8 T 640 277.2 L 640 420 L 0 420 Z" fill="#000000" fill-opacity="0.14"/>
+  <text x="44.800000000000004" y="235.20000000000002" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="63" font-weight="700" fill="#ffffff">绿色能源</text>
+  <text x="44.800000000000004" y="302.4" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="25" fill="#ffffff" fill-opacity="0.88">光伏与储能</text>
+  <text x="44.800000000000004" y="386.40000000000003" font-family="Consolas, monospace" font-size="19" fill="#ffffff" fill-opacity="0.72">MENG · 24002430222</text>
+</svg>

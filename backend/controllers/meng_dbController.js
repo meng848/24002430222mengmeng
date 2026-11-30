@@ -1,0 +1,64 @@
+/**
+ * 姓名：【孟梦】 | 学号：【24002430222】 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+ * 数据库连接测试控制器（database.html 使用）
+ */
+const mysql = require('mysql2/promise');
+
+// POST /api/db/test 使用页面传入的用户名、密码测试 MySQL 连接
+async function meng_testConnection(req, res) {
+  const meng_user = (req.body.meng_user || '').trim();
+  const meng_password = typeof req.body.meng_password === 'string' ? req.body.meng_password : '';
+  const meng_host = (req.body.meng_host || '').trim() || process.env.DB_HOST || '127.0.0.1';
+  const meng_dbname = process.env.DB_NAME;
+
+  let meng_conn = null;
+  try {
+    meng_conn = await mysql.createConnection({
+      host: meng_host,
+      port: 3306,
+      user: meng_user,
+      password: meng_password,
+      connectTimeout: 8000,
+      // MySQL 8 默认 caching_sha2_password，本地测试允许获取公钥以便拿到明确的账号密码错误提示
+      allowPublicKeyRetrieval: true
+    });
+    const [meng_versionRows] = await meng_conn.query('SELECT VERSION() AS meng_version');
+    const [meng_tableRows] = await meng_conn.query(
+      'SELECT COUNT(*) AS meng_table_count FROM information_schema.tables WHERE table_schema = ? AND table_name LIKE ?',
+      [meng_dbname, 'meng_%']
+    );
+
+    console.log(`[MENG][db] 连接成功：${meng_user}@${meng_host}`);
+    res.json({
+      code: 0,
+      msg: '数据库连接成功',
+      data: {
+        meng_user,
+        meng_host,
+        meng_password_length: meng_password.length,
+        meng_server_version: meng_versionRows[0].meng_version,
+        meng_database: meng_dbname,
+        meng_table_count: meng_tableRows[0].meng_table_count
+      }
+    });
+  } catch (meng_err) {
+    console.error('[MENG][db] 连接失败：', meng_err.message);
+    res.json({
+      code: 1,
+      msg: '数据库连接失败：' + meng_err.message,
+      data: { meng_user, meng_host }
+    });
+  } finally {
+    if (meng_conn) {
+      try {
+        await meng_conn.end();
+      } catch (meng_ignored) {
+        // 关闭连接失败忽略即可
+      }
+    }
+  }
+}
+
+module.exports = {
+  meng_testConnection
+};
