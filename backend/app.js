@@ -30,9 +30,9 @@ meng_app.use((req, res) => {
 
 meng_app.listen(MENG_PORT, () => {
   console.log('==============================================');
-  console.log(` 孟梦 24002430222 科技资讯站后端已启动`);
+  console.log(` 舌尖味道美食分享 · 孟梦 24002430222 后端已启动`);
   console.log(` 首页： http://localhost:${MENG_PORT}/index.html`);
-  console.log(` 接口： http://localhost:${MENG_PORT}/api/health`);
+  console.log(` 管理端： http://localhost:${MENG_PORT}/admin/index.html`);
   console.log(` 数据库：${process.env.DB_NAME} @ ${process.env.DB_HOST}`);
   console.log('==============================================');
 });
