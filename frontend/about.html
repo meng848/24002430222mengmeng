@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<!-- 姓名：【孟梦】 | 学号：【24002430222】 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>关于我们 | 舌尖味道 · 孟梦 24002430222</title>
+  <link rel="icon" href="images/meng_logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/mengmeng.css" />
+  <style>
+    /* 关于页专属样式（类名统一 meng_ 前缀） */
+    .meng_about-hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 40px;
+      margin-top: 28px;
+      padding: 44px 46px;
+      border-radius: 22px;
+      border: 1px solid var(--meng-line);
+      background: linear-gradient(120deg, #fff 0%, var(--meng-cream-2) 60%, #ffe9d8 100%);
+      box-shadow: var(--meng-shadow);
+    }
+
+    .meng_about-tag {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(232, 93, 58, 0.12);
+      color: var(--meng-orange);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .meng_about-title {
+      margin: 16px 0 12px;
+      font-size: 36px;
+      line-height: 1.35;
+      letter-spacing: 1px;
+    }
+
+    .meng_about-title em {
+      font-style: normal;
+      color: var(--meng-orange);
+    }
+
+    .meng_about-desc {
+      color: var(--meng-brown-light);
+      font-size: 15px;
+    }
+
+    .meng_about-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .meng_about-stats {
+      display: flex;
+      gap: 34px;
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px dashed var(--meng-line);
+    }
+
+    .meng_about-stat b {
+      display: block;
+      font-size: 24px;
+      color: var(--meng-orange);
+      line-height: 1.3;
+    }
+
+    .meng_about-stat span {
+      font-size: 12.5px;
+      color: var(--meng-brown-light);
+    }
+
+    .meng_about-hero img {
+      width: 100%;
+      border-radius: 18px;
+      box-shadow: var(--meng-shadow);
+    }
+
+    .meng_about-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+      padding: 14px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--meng-line);
+      background: #fff;
+    }
+
+    .meng_about-nav a {
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      color: var(--meng-brown-light);
+      transition: all 0.2s ease;
+    }
+
+    .meng_about-nav a:hover,
+    .meng_about-nav a.meng_active {
+      background: rgba(232, 93, 58, 0.1);
+      color: var(--meng-orange);
+      font-weight: 600;
+    }
+
+    .meng_about-cat {
+      padding: 22px 20px;
+    }
+
+    .meng_about-cat-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(140deg, var(--meng-yellow), var(--meng-orange));
+      color: #fff;
+      margin-bottom: 14px;
+    }
+
+    .meng_about-cat-icon .meng_icon {
+      width: 24px;
+      height: 24px;
+      vertical-align: 0;
+    }
+
+    .meng_about-cat h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .meng_about-cat p {
+      font-size: 13px;
+      color: var(--meng-brown-light);
+      line-height: 1.75;
+    }
+
+    .meng_about-help-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .meng_about-contact {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .meng_about-contact .meng_card {
+      padding: 24px 22px;
+    }
+
+    .meng_about-contact h3 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15.5px;
+      margin-bottom: 10px;
+    }
+
+    .meng_about-contact h3 .meng_icon {
+      color: var(--meng-orange);
+    }
+
+    .meng_about-contact p {
+      font-size: 13px;
+      color: var(--meng-brown-light);
+    }
+
+    .meng_about-mail {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--meng-cream-2);
+      color: var(--meng-orange);
+      font-weight: 600;
+      font-size: 13px;
+      word-break: break-all;
+    }
+
+    .meng_about-data {
+      margin-top: 8px;
+    }
+
+    .meng_about-data-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 40px;
+      margin-top: 16px;
+      font-size: 13.5px;
+      color: var(--meng-brown-light);
+    }
+
+    .meng_about-data-list li {
+      padding: 9px 0;
+      border-bottom: 1px dashed var(--meng-line);
+    }
+
+    .meng_about-data-list b {
+      color: var(--meng-brown);
+      font-weight: 600;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    section.meng_about-anchor {
+      scroll-margin-top: 88px;
+    }
+  </style>
+</head>
+<body>
+  <header class="meng_header">
+    <div class="meng_container meng_header-inner">
+      <a class="meng_logo" href="index.html"><img src="images/meng_logo.svg" alt="舌尖味道" /><span>舌尖味道</span></a>
+      <nav class="meng_nav">
+        <a href="index.html">首页</a>
+        <a href="list.html">全部菜谱</a>
+        <a href="search.html">搜索</a>
+        <a href="chat.html">AI 助手</a>
+        <a href="about.html" class="meng_active">关于</a>
+        <a href="profile.html">我的</a>
+      </nav>
+      <form class="meng_header-search" id="meng_header_search">
+        <input type="text" placeholder="搜索菜谱 / 食材" />
+        <button type="submit" aria-label="搜索">🔍</button>
+      </form>
+      <div id="meng_header_user"></div>
+    </div>
+  </header>
+
+  <main class="meng_container">
+    <!-- 站点介绍 -->
+    <section class="meng_about-hero meng_about-anchor" id="meng_about_intro">
+      <div>
+        <span class="meng_about-tag">ABOUT · 关于舌尖味道</span>
+        <h1 class="meng_about-title">记录家常饮食文化，<br />分享<em>家的味道</em></h1>
+        <p class="meng_about-desc">
+          舌尖味道是一个以「家常菜」为核心的菜谱分享站点。我们不做高不可攀的米其林菜单，只把每天真正会端上饭桌的那道菜写清楚：
+          用什么食材、火候多大、几分钟出锅、缺了某样配料怎么替代。从食材挑选到火候掌控，帮你做出属于自己的那道菜。
+        </p>
+        <div class="meng_about-actions">
+          <a class="meng_btn" href="list.html">浏览全部菜谱</a>
+          <a class="meng_btn meng_btn-ghost" href="chat.html">问问 AI 助手</a>
+        </div>
+        <div class="meng_about-stats">
+          <div class="meng_about-stat"><b>8</b><span>菜谱分类方向</span></div>
+          <div class="meng_about-stat"><b>100%</b><span>家常可复刻做法</span></div>
+          <div class="meng_about-stat"><b>15min</b><span>快手菜最短用时</span></div>
+        </div>
+      </div>
+      <img src="images/meng_banner_2.svg" alt="舌尖味道 家常菜谱" />
+    </section>
+
+    <!-- 目录锚点 -->
+    <nav class="meng_about-nav" id="meng_about_nav">
+      <a href="#meng_about_intro" class="meng_active">站点介绍</a>
+      <a href="#meng_about_category">我们的分类</a>
+      <a href="#meng_about_help">使用帮助</a>
+      <a href="#meng_about_contact">联系方式</a>
+      <a href="#meng_about_data">数据说明</a>
+    </nav>
+
+    <!-- 我们的分类 -->
+    <section class="meng_section meng_about-anchor" id="meng_about_category">
+      <div class="meng_section-head">
+        <h2 class="meng_section-title">我们的分类<small>8 个方向覆盖一日三餐：从硬菜到轻食，从热菜到咖啡甜品</small></h2>
+      </div>
+      <div class="meng_grid-4" id="meng_about_cat_list"></div>
+    </section>
+
+    <!-- 使用帮助 -->
+    <section class="meng_section meng_about-anchor" id="meng_about_help">
+      <div class="meng_section-head">
+        <h2 class="meng_section-title">使用帮助<small>四步走完整个流程：找菜 → 看步骤 → 收藏 → 个人中心查看</small></h2>
+      </div>
+      <div class="meng_about-help-grid">
+        <div class="meng_panel">
+          <div class="meng_panel-title">四步用起来</div>
+          <ol class="meng_step-list" id="meng_about_steps">
+            <li><b>找菜：</b>在「全部菜谱」按分类筛选，或在顶栏搜索框输入菜名、食材（如「牛油果」「鸡胸肉」），也可以直接问 AI 助手。</li>
+            <li><b>看步骤：</b>进入菜谱详情页，先看用料清单与备菜时间，再按步骤操作；火候与替代食材都写在步骤里。</li>
+            <li><b>收藏：</b>登录后点击详情页的「收藏」按钮，把想做的菜存进自己的清单，方便下次直接找。</li>
+            <li><b>个人中心查看：</b>在「我的」页面查看收藏的菜谱、我的评论与浏览记录，随时继续未完成的那道菜。</li>
+          </ol>
+        </div>
+        <div class="meng_panel">
+          <div class="meng_panel-title">新手常见问题</div>
+          <ul class="meng_about-data-list" style="grid-template-columns: 1fr; gap: 0;">
+            <li><b>没有某样配料怎么办？</b>菜谱步骤中会给出替代方案，如黄油可用植物油替代、淡奶油可用牛奶加少量黄油。</li>
+            <li><b>火候怎么判断？</b>先按菜谱给出的档位执行，再看观察点：油面出现细纹、食材边缘微焦、汤汁收浓都属于可判断的信号。</li>
+            <li><b>做菜时间不够？</b>在「全部菜谱」优先挑烹饪时间 15 分钟以内、难度为「简单」的菜，或者问 AI 助手要快手菜推荐。</li>
+            <li><b>只有几样食材？</b>把食材输入 AI 助手，它会从站内菜谱里匹配最接近的做法，并提示可替代的配料。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 联系方式 -->
+    <section class="meng_section meng_about-anchor" id="meng_about_contact">
+      <div class="meng_section-head">
+        <h2 class="meng_section-title">联系方式<small>投稿、纠错与合作都欢迎联系，看到会回复</small></h2>
+      </div>
+      <div class="meng_about-contact">
+        <div class="meng_card">
+          <h3 id="meng_about_mail_icon">联系邮箱</h3>
+          <p>对菜谱有疑问、发现步骤或用量写错，欢迎直接发邮件说明菜谱名称与问题所在。</p>
+          <a class="meng_about-mail" href="mailto:mengmeng@example.com">mengmeng@example.com</a>
+        </div>
+        <div class="meng_card">
+          <h3 id="meng_about_post_icon">菜谱投稿</h3>
+          <p>欢迎投递自己的家常做法：请在邮件中附上菜名、分类、用料清单、分步做法与成品照片，注明是否为原创。</p>
+          <p style="margin-top: 10px;">审核通过后会署名发布在你的投稿页，并保留你的联系署名方式。</p>
+        </div>
+        <div class="meng_card">
+          <h3 id="meng_about_coop_icon">内容合作</h3>
+          <p>食材品牌、厨具品牌的内容合作请说明合作主题与形式；本站只接受与家常烹饪相关、且不夸大功效的内容。</p>
+          <p style="margin-top: 10px;">回复时间：收到邮件后 3 个工作日内。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 数据说明 -->
+    <section class="meng_section meng_about-anchor" id="meng_about_data">
+      <div class="meng_section-head">
+        <h2 class="meng_section-title">数据说明<small>站点内容与数据均为本项目自建，仅用于课程展示</small></h2>
+      </div>
+      <div class="meng_panel meng_about-data">
+        <div class="meng_notice">
+          <span>⚠️</span>
+          <span>本项目为「高级网页设计 I」三级项目作品，由 <b>孟梦（24002430222）</b> 独立设计与开发，页面、数据与接口均自建，不用于商业用途。</span>
+        </div>
+        <ul class="meng_about-data-list">
+          <li><b>技术栈：</b>原生 HTML / CSS / JavaScript + Node.js + Express + MySQL</li>
+          <li><b>响应格式：</b>统一 JSON，<code>{ code, msg, data }</code>，code 为 0 表示成功</li>
+          <li><b>菜谱数据：</b>title、分类、封面、简介、用料与步骤等字段存于 MySQL，图片为本地 SVG 资源</li>
+          <li><b>AI 助手：</b>POST /api/ai/chat，配置大模型密钥时走在线回答，未配置时降级为站内本地推荐</li>
+          <li><b>隐私说明：</b>登录态与搜索记录仅保存在浏览器本地，不上传第三方平台</li>
+          <li><b>作者与学号：</b>孟梦 · 24002430222 · 舌尖味道美食分享</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="meng_footer">
+    <div class="meng_container">
+      <div class="meng_footer-inner">
+        <div><h4>舌尖味道</h4><p>记录家常饮食文化，分享家的味道；从食材挑选到火候掌控，帮你做出属于自己的那道菜。</p></div>
+        <div><h4>快速导航</h4><ul><li><a href="index.html">首页</a></li><li><a href="list.html">全部菜谱</a></li><li><a href="search.html">搜索菜谱</a></li><li><a href="chat.html">AI 美食助手</a></li></ul></div>
+        <div><h4>关于本站</h4><ul><li><a href="about.html">关于我们</a></li><li><a href="profile.html">个人中心</a></li><li><a href="admin/index.html">管理端首页</a></li></ul></div>
+      </div>
+      <div class="meng_footer-bottom">孟梦 · 24002430222 · 高级网页设计 I 三级项目 · 舌尖味道美食分享</div>
+    </div>
+  </footer>
+
+  <script src="js/meng_common.js"></script>
+  <script src="js/meng_about.js"></script>
+</body>
+</html>

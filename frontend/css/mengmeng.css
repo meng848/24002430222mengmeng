@@ -1,0 +1,1579 @@
+/**
+ * 姓名：【孟梦】 | 学号：【24002430222】 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
+ * 舌尖味道 · 全站统一样式（PC 端，原生 CSS3）
+ */
+
+:root {
+  --meng-orange: #e85d3a;
+  --meng-orange-dark: #c8471f;
+  --meng-yellow: #f2ae3d;
+  --meng-brown: #3a2d24;
+  --meng-brown-light: #6b5a4d;
+  --meng-cream: #fdf7ef;
+  --meng-cream-2: #f7ece0;
+  --meng-line: #eadccb;
+  --meng-white: #ffffff;
+  --meng-shadow: 0 10px 30px rgba(58, 45, 36, 0.1);
+  --meng-shadow-hover: 0 18px 40px rgba(232, 93, 58, 0.18);
+  --meng-radius: 16px;
+  --meng-container: 1200px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", Arial, sans-serif;
+  color: var(--meng-brown);
+  background: var(--meng-cream);
+  line-height: 1.7;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  outline: none;
+}
+
+.meng_container {
+  width: var(--meng-container);
+  max-width: calc(100% - 48px);
+  margin: 0 auto;
+}
+
+.meng_icon {
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+  vertical-align: -3px;
+  fill: none;
+}
+
+/* ============ 页头 ============ */
+.meng_header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--meng-line);
+  backdrop-filter: blur(8px);
+  transition: box-shadow 0.25s ease;
+}
+
+.meng_header.meng_header-scrolled {
+  box-shadow: 0 6px 20px rgba(58, 45, 36, 0.1);
+}
+
+.meng_header-inner {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.meng_logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--meng-orange);
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.meng_logo img {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+}
+
+.meng_nav {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  flex: 1;
+}
+
+.meng_nav a {
+  position: relative;
+  padding: 6px 2px;
+  color: var(--meng-brown-light);
+  font-size: 15px;
+  transition: color 0.2s ease;
+}
+
+.meng_nav a:hover,
+.meng_nav a.meng_active {
+  color: var(--meng-orange);
+}
+
+.meng_nav a.meng_active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--meng-yellow), var(--meng-orange));
+}
+
+.meng_header-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--meng-line);
+  border-radius: 999px;
+  background: var(--meng-cream);
+  transition: border-color 0.2s ease;
+}
+
+.meng_header-search:focus-within {
+  border-color: var(--meng-orange);
+}
+
+.meng_header-search input {
+  width: 170px;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+}
+
+.meng_header-search button {
+  border: none;
+  background: transparent;
+  color: var(--meng-orange);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.meng_header-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--meng-brown-light);
+}
+
+.meng_avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--meng-cream-2);
+}
+
+/* ============ 按钮 ============ */
+.meng_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(120deg, var(--meng-yellow), var(--meng-orange));
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.meng_btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--meng-shadow-hover);
+}
+
+.meng_btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.meng_btn-ghost {
+  background: transparent;
+  border: 1px solid var(--meng-orange);
+  color: var(--meng-orange);
+}
+
+.meng_btn-ghost:hover {
+  background: rgba(232, 93, 58, 0.08);
+  box-shadow: none;
+}
+
+.meng_btn-sm {
+  padding: 7px 14px;
+  font-size: 13px;
+}
+
+.meng_btn-danger {
+  background: #c8471f;
+}
+
+/* ============ 卡片与标题 ============ */
+.meng_section {
+  padding: 46px 0 10px;
+}
+
+.meng_section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.meng_section-title {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.meng_section-title small {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--meng-brown-light);
+  letter-spacing: 0;
+}
+
+.meng_more {
+  color: var(--meng-orange);
+  font-size: 14px;
+}
+
+.meng_card {
+  background: var(--meng-white);
+  border-radius: var(--meng-radius);
+  border: 1px solid var(--meng-line);
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(58, 45, 36, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.meng_card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--meng-shadow-hover);
+  border-color: rgba(232, 93, 58, 0.35);
+}
+
+.meng_grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.meng_grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* ============ 轮播 ============ */
+.meng_banner {
+  position: relative;
+  margin-top: 24px;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--meng-shadow);
+}
+
+.meng_banner-track {
+  display: flex;
+  transition: transform 0.55s cubic-bezier(0.4, 0.1, 0.2, 1);
+}
+
+.meng_banner-slide {
+  position: relative;
+  min-width: 100%;
+  height: 380px;
+}
+
+.meng_banner-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.meng_banner-text {
+  position: absolute;
+  left: 64px;
+  top: 50%;
+  transform: translateY(-50%);
+  max-width: 460px;
+  color: #fff;
+}
+
+.meng_banner-text h2 {
+  font-size: 34px;
+  line-height: 1.35;
+  margin-bottom: 10px;
+  text-shadow: 0 4px 18px rgba(58, 45, 36, 0.35);
+}
+
+.meng_banner-text p {
+  font-size: 15px;
+  opacity: 0.92;
+  margin-bottom: 18px;
+}
+
+.meng_banner-dots {
+  position: absolute;
+  left: 64px;
+  bottom: 26px;
+  display: flex;
+  gap: 10px;
+}
+
+.meng_banner-dot {
+  width: 26px;
+  height: 6px;
+  border-radius: 4px;
+  border: none;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: background 0.25s ease, width 0.25s ease;
+}
+
+.meng_banner-dot.meng_active {
+  width: 40px;
+  background: #fff;
+  animation: meng_breath 1.8s ease-in-out infinite;
+}
+
+.meng_banner-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--meng-brown);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  transition: background 0.2s ease;
+}
+
+.meng_banner-arrow:hover {
+  background: #fff;
+}
+
+.meng_banner-arrow.meng_prev {
+  left: 20px;
+}
+
+.meng_banner-arrow.meng_next {
+  right: 20px;
+}
+
+@keyframes meng_breath {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* ============ 分类卡片 ============ */
+.meng_category-list {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 14px;
+}
+
+.meng_category-item {
+  padding: 18px 10px;
+  text-align: center;
+  background: var(--meng-white);
+  border: 1px solid var(--meng-line);
+  border-radius: 14px;
+  color: var(--meng-brown);
+  transition: all 0.25s ease;
+}
+
+.meng_category-item .meng_icon {
+  width: 26px;
+  height: 26px;
+  color: var(--meng-orange);
+  margin-bottom: 8px;
+}
+
+.meng_category-item strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.meng_category-item span {
+  font-size: 12px;
+  color: var(--meng-brown-light);
+}
+
+.meng_category-item:hover {
+  transform: translateY(-4px);
+  border-color: var(--meng-orange);
+  box-shadow: var(--meng-shadow-hover);
+}
+
+.meng_category-item.meng_active {
+  background: linear-gradient(140deg, #fff3e4, #ffe3d4);
+  border-color: var(--meng-orange);
+}
+
+/* ============ 菜谱卡片 ============ */
+.meng_recipe-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.meng_recipe-cover {
+  position: relative;
+  height: 190px;
+  overflow: hidden;
+}
+
+.meng_recipe-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.meng_card:hover .meng_recipe-cover img {
+  transform: scale(1.06);
+}
+
+.meng_recipe-tag {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--meng-orange);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.meng_recipe-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.meng_recipe-title {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.meng_recipe-intro {
+  font-size: 13px;
+  color: var(--meng-brown-light);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 44px;
+}
+
+.meng_recipe-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12.5px;
+  color: #8b7767;
+  margin-top: auto;
+}
+
+.meng_recipe-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.meng_fav-btn {
+  margin-left: auto;
+  border: 1px solid var(--meng-line);
+  background: #fff;
+  color: var(--meng-brown-light);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.2s ease;
+}
+
+.meng_fav-btn:hover {
+  border-color: var(--meng-orange);
+  color: var(--meng-orange);
+}
+
+.meng_fav-btn.meng_faved {
+  border-color: var(--meng-orange);
+  color: var(--meng-orange);
+  background: rgba(232, 93, 58, 0.08);
+}
+
+.meng_fav-btn.meng_faved .meng_icon {
+  fill: currentColor;
+}
+
+/* ============ 画廊 / Tab ============ */
+.meng_tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.meng_tab {
+  padding: 8px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--meng-line);
+  background: #fff;
+  color: var(--meng-brown-light);
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.meng_tab.meng_active {
+  background: var(--meng-orange);
+  border-color: var(--meng-orange);
+  color: #fff;
+}
+
+.meng_tab-panel {
+  display: none;
+}
+
+.meng_tab-panel.meng_active {
+  display: block;
+  animation: meng_fade 0.35s ease;
+}
+
+@keyframes meng_fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.meng_gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.meng_gallery figure {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  height: 180px;
+  cursor: pointer;
+}
+
+.meng_gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.meng_gallery figure:hover img {
+  transform: scale(1.08);
+}
+
+.meng_gallery figcaption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 22px 14px 12px;
+  background: linear-gradient(180deg, transparent, rgba(58, 45, 36, 0.78));
+  color: #fff;
+  font-size: 13px;
+}
+
+/* ============ 列表页 ============ */
+.meng_filter {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 18px 22px;
+  background: #fff;
+  border: 1px solid var(--meng-line);
+  border-radius: var(--meng-radius);
+  margin-bottom: 22px;
+}
+
+.meng_filter-label {
+  font-size: 13px;
+  color: var(--meng-brown-light);
+}
+
+.meng_filter input {
+  flex: 1;
+  min-width: 200px;
+  padding: 10px 14px;
+  border: 1px solid var(--meng-line);
+  border-radius: 999px;
+  background: var(--meng-cream);
+}
+
+.meng_pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 34px 0 10px;
+}
+
+.meng_pagination button {
+  min-width: 38px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--meng-line);
+  background: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.meng_pagination button:hover {
+  border-color: var(--meng-orange);
+  color: var(--meng-orange);
+}
+
+.meng_pagination button.meng_active {
+  background: var(--meng-orange);
+  border-color: var(--meng-orange);
+  color: #fff;
+}
+
+.meng_pagination button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ============ 详情页 ============ */
+.meng_detail-top {
+  display: grid;
+  grid-template-columns: 520px 1fr;
+  gap: 36px;
+  padding: 28px;
+  background: #fff;
+  border-radius: 22px;
+  border: 1px solid var(--meng-line);
+  box-shadow: var(--meng-shadow);
+}
+
+.meng_detail-cover {
+  border-radius: 16px;
+  overflow: hidden;
+  height: 340px;
+}
+
+.meng_detail-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.meng_detail-title {
+  font-size: 30px;
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+
+.meng_detail-intro {
+  color: var(--meng-brown-light);
+  margin-bottom: 18px;
+}
+
+.meng_meta-row {
+  display: flex;
+  gap: 28px;
+  padding: 16px 0;
+  border-top: 1px dashed var(--meng-line);
+  border-bottom: 1px dashed var(--meng-line);
+  margin-bottom: 18px;
+}
+
+.meng_meta-item {
+  font-size: 13px;
+  color: var(--meng-brown-light);
+}
+
+.meng_meta-item strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 18px;
+  color: var(--meng-orange);
+}
+
+.meng_detail-block {
+  background: #fff;
+  border: 1px solid var(--meng-line);
+  border-radius: 18px;
+  padding: 26px 28px;
+  margin-top: 22px;
+}
+
+.meng_block-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.meng_block-title .meng_icon {
+  color: var(--meng-orange);
+}
+
+.meng_ingredient-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 28px;
+}
+
+.meng_ingredient-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--meng-line);
+  font-size: 14px;
+  color: var(--meng-brown-light);
+}
+
+.meng_step-list {
+  counter-reset: meng_step;
+}
+
+.meng_step-list li {
+  position: relative;
+  padding: 10px 0 10px 44px;
+  border-bottom: 1px dashed var(--meng-line);
+  color: var(--meng-brown-light);
+}
+
+.meng_step-list li::before {
+  counter-increment: meng_step;
+  content: counter(meng_step);
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(140deg, var(--meng-yellow), var(--meng-orange));
+}
+
+.meng_comment-item {
+  display: flex;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px dashed var(--meng-line);
+}
+
+.meng_comment-item img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.meng_comment-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.meng_comment-time {
+  font-size: 12px;
+  color: #9c8a7b;
+  margin-left: 8px;
+}
+
+.meng_comment-text {
+  font-size: 14px;
+  color: var(--meng-brown-light);
+  margin-top: 2px;
+}
+
+.meng_comment-form {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.meng_comment-form textarea,
+.meng_textarea {
+  flex: 1;
+  min-height: 84px;
+  padding: 12px 14px;
+  border: 1px solid var(--meng-line);
+  border-radius: 12px;
+  background: var(--meng-cream);
+  resize: vertical;
+}
+
+/* ============ 表单 / 登录注册 ============ */
+.meng_auth-wrap {
+  min-height: calc(100vh - 72px);
+  display: grid;
+  grid-template-columns: 1fr 460px;
+  align-items: center;
+  gap: 60px;
+  padding: 50px 0;
+}
+
+.meng_auth-visual {
+  border-radius: 22px;
+  overflow: hidden;
+  height: 460px;
+  box-shadow: var(--meng-shadow);
+}
+
+.meng_auth-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.meng_auth-card {
+  background: #fff;
+  border: 1px solid var(--meng-line);
+  border-radius: 22px;
+  padding: 36px 34px;
+  box-shadow: var(--meng-shadow);
+}
+
+.meng_auth-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.meng_auth-sub {
+  font-size: 13px;
+  color: var(--meng-brown-light);
+  margin-bottom: 24px;
+}
+
+.meng_form-item {
+  margin-bottom: 16px;
+}
+
+.meng_form-item label {
+  display: block;
+  font-size: 13px;
+  color: var(--meng-brown-light);
+  margin-bottom: 6px;
+}
+
+.meng_input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--meng-line);
+  border-radius: 12px;
+  background: var(--meng-cream);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.meng_input:focus {
+  border-color: var(--meng-orange);
+  box-shadow: 0 0 0 3px rgba(232, 93, 58, 0.12);
+}
+
+.meng_input.meng_invalid {
+  border-color: #d64545;
+  background: #fff6f6;
+}
+
+.meng_error-text {
+  font-size: 12px;
+  color: #d64545;
+  min-height: 18px;
+  margin-top: 4px;
+}
+
+.meng_form-tip {
+  margin-top: 12px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  display: none;
+}
+
+.meng_form-tip.meng_show {
+  display: block;
+}
+
+.meng_form-tip.meng_ok {
+  background: #eef8ef;
+  color: #2f7d43;
+  border: 1px solid #cbe8d1;
+}
+
+.meng_form-tip.meng_err {
+  background: #fdf0ef;
+  color: #b23a2a;
+  border: 1px solid #f3d2cd;
+}
+
+.meng_auth-foot {
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--meng-brown-light);
+  text-align: center;
+}
+
+.meng_auth-foot a {
+  color: var(--meng-orange);
+}
+
+/* ============ 我的 / 个人中心 ============ */
+.meng_profile-head {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 30px 34px;
+  background: linear-gradient(120deg, #fff4e6, #ffe6d6);
+  border: 1px solid var(--meng-line);
+  border-radius: 22px;
+  margin-top: 26px;
+}
+
+.meng_profile-head img {
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: var(--meng-shadow);
+}
+
+.meng_profile-name {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.meng_profile-sub {
+  font-size: 13px;
+  color: var(--meng-brown-light);
+}
+
+.meng_profile-stats {
+  margin-left: auto;
+  display: flex;
+  gap: 34px;
+  text-align: center;
+}
+
+.meng_profile-stats strong {
+  display: block;
+  font-size: 22px;
+  color: var(--meng-orange);
+}
+
+.meng_profile-stats span {
+  font-size: 12.5px;
+  color: var(--meng-brown-light);
+}
+
+.meng_profile-grid {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 24px;
+  margin-top: 22px;
+}
+
+.meng_side-menu {
+  background: #fff;
+  border: 1px solid var(--meng-line);
+  border-radius: 18px;
+  padding: 12px;
+  height: fit-content;
+}
+
+.meng_side-menu a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--meng-brown-light);
+  transition: all 0.2s ease;
+}
+
+.meng_side-menu a:hover,
+.meng_side-menu a.meng_active {
+  background: rgba(232, 93, 58, 0.1);
+  color: var(--meng-orange);
+}
+
+.meng_panel {
+  background: #fff;
+  border: 1px solid var(--meng-line);
+  border-radius: 18px;
+  padding: 24px 26px;
+}
+
+.meng_panel-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.meng_notice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #fff6ea;
+  border: 1px dashed var(--meng-yellow);
+  font-size: 13.5px;
+  color: var(--meng-brown-light);
+}
+
+.meng_notice a {
+  color: var(--meng-orange);
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.meng_history-list li,
+.meng_fav-list li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--meng-line);
+}
+
+.meng_history-list img,
+.meng_fav-list img {
+  width: 84px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* ============ 搜索 / AI ============ */
+.meng_search-bar {
+  display: flex;
+  gap: 12px;
+  margin: 28px 0 8px;
+}
+
+.meng_search-bar input {
+  flex: 1;
+  padding: 14px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--meng-line);
+  background: #fff;
+  font-size: 15px;
+}
+
+.meng_history-tags {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 14px 0 6px;
+}
+
+.meng_history-tags button {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--meng-line);
+  background: #fff;
+  font-size: 13px;
+  color: var(--meng-brown-light);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.meng_history-tags button:hover {
+  border-color: var(--meng-orange);
+  color: var(--meng-orange);
+}
+
+.meng_chat-wrap {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 24px;
+  margin-top: 26px;
+}
+
+.meng_chat-box {
+  background: #fff;
+  border: 1px solid var(--meng-line);
+  border-radius: 18px;
+  padding: 22px;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.meng_chat-msg {
+  max-width: 78%;
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.meng_chat-msg.meng_bot {
+  background: var(--meng-cream-2);
+  color: var(--meng-brown);
+  border-top-left-radius: 4px;
+}
+
+.meng_chat-msg.meng_me {
+  align-self: flex-end;
+  background: linear-gradient(120deg, var(--meng-yellow), var(--meng-orange));
+  color: #fff;
+  border-top-right-radius: 4px;
+}
+
+.meng_chat-input {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.meng_chat-input textarea {
+  flex: 1;
+  min-height: 54px;
+  padding: 12px 16px;
+  border: 1px solid var(--meng-line);
+  border-radius: 12px;
+  background: var(--meng-cream);
+  resize: none;
+}
+
+.meng_chat-tips li {
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--meng-line);
+  font-size: 13px;
+  color: var(--meng-brown-light);
+}
+
+/* ============ 页脚 ============ */
+.meng_footer {
+  margin-top: 60px;
+  padding: 40px 0 26px;
+  background: var(--meng-brown);
+  color: #d9cbbf;
+  font-size: 13.5px;
+}
+
+.meng_footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.meng_footer h4 {
+  color: #fff;
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+.meng_footer li {
+  padding: 4px 0;
+}
+
+.meng_footer li a:hover {
+  color: var(--meng-yellow);
+}
+
+.meng_footer-bottom {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: center;
+  font-size: 12.5px;
+  color: #a9998c;
+}
+
+/* ============ 加载 / 空状态 ============ */
+.meng_loading,
+.meng_empty {
+  padding: 50px 0;
+  text-align: center;
+  color: #9c8a7b;
+  font-size: 14px;
+}
+
+/* ============ 回到顶部 ============ */
+.meng_backtop {
+  position: fixed;
+  right: 34px;
+  bottom: 40px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: none;
+  background: #fff;
+  color: var(--meng-orange);
+  box-shadow: var(--meng-shadow);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.25s ease;
+  z-index: 60;
+}
+
+.meng_backtop.meng_show {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+/* ============ 后台管理 ============ */
+body.meng_admin-body {
+  background: #f6f1e9;
+}
+
+.meng_admin-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: 100vh;
+}
+
+.meng_admin-side {
+  background: var(--meng-brown);
+  color: #e7dbcf;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.meng_admin-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 17px;
+  padding: 0 8px 18px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.meng_admin-logo img {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+
+.meng_admin-side a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #d9cbbf;
+  transition: all 0.2s ease;
+}
+
+.meng_admin-side a:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.meng_admin-side a.meng_active {
+  background: linear-gradient(120deg, var(--meng-yellow), var(--meng-orange));
+  color: #fff;
+}
+
+.meng_admin-main {
+  padding: 26px 30px 40px;
+}
+
+.meng_admin-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.meng_admin-topbar h1 {
+  font-size: 22px;
+}
+
+.meng_admin-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--meng-brown-light);
+}
+
+.meng_stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.meng_stat-card {
+  background: #fff;
+  border: 1px solid var(--meng-line);
+  border-radius: 16px;
+  padding: 20px 22px;
+}
+
+.meng_stat-card span {
+  font-size: 13px;
+  color: var(--meng-brown-light);
+}
+
+.meng_stat-card strong {
+  display: block;
+  font-size: 28px;
+  margin-top: 4px;
+  color: var(--meng-orange);
+}
+
+.meng_chart-box {
+  background: #fff;
+  border: 1px solid var(--meng-line);
+  border-radius: 18px;
+  padding: 20px 22px;
+  margin-top: 20px;
+}
+
+.meng_chart {
+  width: 100%;
+  height: 320px;
+}
+
+.meng_table-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.meng_table-toolbar input {
+  padding: 10px 16px;
+  border: 1px solid var(--meng-line);
+  border-radius: 999px;
+  width: 240px;
+  background: #fff;
+}
+
+.meng_table-wrap {
+  background: #fff;
+  border: 1px solid var(--meng-line);
+  border-radius: 16px;
+  overflow: auto;
+}
+
+.meng_table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.meng_table th,
+.meng_table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--meng-line);
+  vertical-align: middle;
+}
+
+.meng_table th {
+  background: #fbf5ec;
+  color: var(--meng-brown-light);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.meng_table img {
+  width: 72px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.meng_table tr:hover td {
+  background: #fffbf5;
+}
+
+.meng_table-actions {
+  display: flex;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.meng_table-actions button {
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--meng-line);
+  background: #fff;
+  cursor: pointer;
+  font-size: 12.5px;
+  transition: all 0.2s ease;
+}
+
+.meng_table-actions button:hover {
+  border-color: var(--meng-orange);
+  color: var(--meng-orange);
+}
+
+.meng_table-actions button.meng_danger:hover {
+  border-color: #c8471f;
+  color: #c8471f;
+}
+
+/* 弹窗 */
+.meng_modal-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(58, 45, 36, 0.45);
+  display: none;
+  place-items: center;
+  z-index: 100;
+}
+
+.meng_modal-mask.meng_show {
+  display: grid;
+}
+
+.meng_modal-card {
+  width: 620px;
+  max-width: calc(100% - 40px);
+  max-height: 86vh;
+  overflow: auto;
+  background: #fff;
+  border-radius: 18px;
+  padding: 26px 28px;
+  box-shadow: 0 24px 60px rgba(58, 45, 36, 0.28);
+}
+
+.meng_modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.meng_modal-head h3 {
+  font-size: 19px;
+}
+
+.meng_modal-close {
+  border: none;
+  background: transparent;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--meng-brown-light);
+}
+
+.meng_form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px 18px;
+}
+
+.meng_form-grid .meng_form-item.meng_full {
+  grid-column: 1 / -1;
+}
+
+.meng_modal-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.meng_badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: rgba(242, 174, 61, 0.18);
+  color: #a26a12;
+}
+
+.meng_badge.meng_badge-off {
+  background: #f1ece5;
+  color: #9c8a7b;
+}
+
+/* canvas 背景动画（首页） */
+.meng_canvas-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.55;
+}

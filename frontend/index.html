@@ -1,81 +1,310 @@
 <!DOCTYPE html>
-<!-- 姓名：【孟梦】 | 学号：【24002430222】 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash -->
+<!-- 姓名：【孟梦】 | 学号：【24002430222】 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>科技资讯站 | 孟梦 24002430222</title>
+  <title>舌尖味道 | 家常美食分享</title>
   <link rel="icon" href="images/meng_logo.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="css/meng_style.css" />
+  <link rel="stylesheet" href="css/mengmeng.css" />
+  <style>
+    /* 首页专用补充布局，均为 meng_ 前缀，不改动 mengmeng.css */
+    .meng_banner-kicker {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.2);
+      font-size: 12.5px;
+      letter-spacing: 1.5px;
+    }
+
+    .meng_home-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .meng_home-stat {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      background: #fff;
+      border: 1px solid var(--meng-line);
+      border-radius: 14px;
+    }
+
+    .meng_home-stat .meng_icon {
+      width: 28px;
+      height: 28px;
+      color: var(--meng-orange);
+      flex: none;
+    }
+
+    .meng_home-stat strong {
+      display: block;
+      font-size: 21px;
+      line-height: 1.3;
+      color: var(--meng-orange);
+    }
+
+    .meng_home-stat span {
+      font-size: 12.5px;
+      color: var(--meng-brown-light);
+    }
+
+    .meng_recipe-card {
+      cursor: pointer;
+    }
+
+    /* 画廊整块点击热区 */
+    .meng_gallery-link {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+    }
+
+    .meng_home-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      padding: 30px 36px;
+      border-radius: 20px;
+      border: 1px solid var(--meng-line);
+      background: linear-gradient(120deg, #fff4e6, #ffe4d5);
+      box-shadow: var(--meng-shadow);
+    }
+
+    .meng_home-cta h3 {
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+
+    .meng_home-cta p {
+      font-size: 14px;
+      color: var(--meng-brown-light);
+      max-width: 640px;
+    }
+
+    .meng_home-cta-actions {
+      display: flex;
+      gap: 12px;
+      flex: none;
+    }
+  </style>
 </head>
 <body>
-  <canvas id="meng_canvas"></canvas>
+  <canvas class="meng_canvas-bg" id="meng_canvas"></canvas>
 
-  <div class="meng_page">
-    <!-- 顶部栏 -->
-    <header class="meng_topbar">
-      <div class="meng_brand">
-        <img class="meng_brand-logo" src="images/meng_logo.svg" alt="孟梦 头像标识" />
-        <div>
-          <div class="meng_brand-name">科技资讯站 · MENG TECH</div>
-          <div class="meng_brand-desc">原生 HTML / CSS / JS + Node.js + MySQL</div>
-        </div>
-      </div>
-      <nav class="meng_topbar-links">
+  <header class="meng_header">
+    <div class="meng_container meng_header-inner">
+      <a class="meng_logo" href="index.html"><img src="images/meng_logo.svg" alt="舌尖味道" /><span>舌尖味道</span></a>
+      <nav class="meng_nav">
         <a href="index.html" class="meng_active">首页</a>
-        <a href="database.html">数据库测试</a>
+        <a href="list.html">全部菜谱</a>
+        <a href="search.html">搜索</a>
+        <a href="chat.html">AI 助手</a>
+        <a href="about.html">关于</a>
+        <a href="profile.html">我的</a>
       </nav>
-    </header>
+      <form class="meng_header-search" id="meng_header_search">
+        <input type="text" placeholder="搜索菜谱 / 食材" />
+        <button type="submit" aria-label="搜索">🔍</button>
+      </form>
+      <div id="meng_header_user"></div>
+    </div>
+  </header>
 
-    <!-- 英雄区 -->
-    <section class="meng_hero">
-      <span class="meng_hero-tag">PROJECT · 科技资讯门户</span>
-      <h1 class="meng_hero-title">科技资讯站</h1>
-      <p class="meng_hero-sub">数据库连接检测 · 科技资讯项目前端入口</p>
-      <div class="meng_hero-info">
-        <div class="meng_chip">姓名：<strong>孟梦</strong></div>
-        <div class="meng_chip">学号：<strong>24002430222</strong></div>
-        <div class="meng_chip">项目名称：<strong>科技资讯站</strong></div>
-        <div class="meng_chip">项目类别：<strong>自选 · 模仿（科技资讯门户）</strong></div>
-      </div>
-      <p class="meng_hero-sub" style="margin-top: 14px;">
-        后端状态：<span id="meng_api_status">检测中…</span>
-      </p>
-    </section>
-
-    <!-- 页面导航 -->
-    <nav class="meng_nav-grid">
-      <a class="meng_nav-card" href="database.html">
-        <div class="meng_nav-icon">🗄️</div>
-        <div class="meng_nav-title">数据库连接测试</div>
-        <div class="meng_nav-desc">输入 MySQL 用户名与密码，实时返回连接成功或失败原因，默认账号 root。</div>
-        <div class="meng_nav-meta">
-          <span>POST /api/db/test</span>
-          <span class="meng_nav-arrow">→</span>
+  <main>
+    <div class="meng_container">
+      <!-- 轮播 -->
+      <section class="meng_banner" id="meng_banner">
+        <div class="meng_banner-track" id="meng_banner_track">
+          <div class="meng_banner-slide">
+            <img src="images/meng_banner_1.svg" alt="家常热菜" />
+            <div class="meng_banner-text">
+              <span class="meng_banner-kicker">今日精选</span>
+              <h2>把家常菜做得好吃，是件正经事</h2>
+              <p>从食材挑选到火候掌控，菜谱步骤拆到每一分钟，新手也能一次成功。</p>
+              <a class="meng_btn" href="list.html">浏览全部菜谱</a>
+            </div>
+          </div>
+          <div class="meng_banner-slide">
+            <img src="images/meng_banner_2.svg" alt="慢火好汤" />
+            <div class="meng_banner-text">
+              <span class="meng_banner-kicker">周末慢炖</span>
+              <h2>一锅好汤，是留给家人的耐心</h2>
+              <p>粤式原味与川味重口，选对火候与香料，一锅汤就能撑起一桌饭。</p>
+              <a class="meng_btn" href="list.html">浏览全部菜谱</a>
+            </div>
+          </div>
+          <div class="meng_banner-slide">
+            <img src="images/meng_banner_3.svg" alt="轻食与烘焙" />
+            <div class="meng_banner-text">
+              <span class="meng_banner-kicker">轻食与烘焙</span>
+              <h2>认真吃饭，也认真对待每一份轻食</h2>
+              <p>低油低盐的搭配思路，配上新手友好的烘焙配方，让日常更有节奏。</p>
+              <a class="meng_btn" href="list.html">浏览全部菜谱</a>
+            </div>
+          </div>
         </div>
-      </a>
-    </nav>
+        <button class="meng_banner-arrow meng_prev" id="meng_banner_prev" type="button" aria-label="上一张">‹</button>
+        <button class="meng_banner-arrow meng_next" id="meng_banner_next" type="button" aria-label="下一张">›</button>
+        <div class="meng_banner-dots" id="meng_banner_dots">
+          <button class="meng_banner-dot meng_active" type="button" aria-label="第 1 张"></button>
+          <button class="meng_banner-dot" type="button" aria-label="第 2 张"></button>
+          <button class="meng_banner-dot" type="button" aria-label="第 3 张"></button>
+        </div>
+      </section>
 
-    <!-- 接口快捷入口 -->
-    <section class="meng_panel">
-      <div class="meng_panel-head">
-        <div>
-          <div class="meng_panel-title">后端接口快捷入口</div>
-          <div class="meng_panel-sub">点击可直接在浏览器中查看 JSON 响应</div>
+      <!-- 站点数据概览（数值由接口计算） -->
+      <div class="meng_home-stats">
+        <div class="meng_home-stat">
+          <svg class="meng_icon" aria-hidden="true"><use href="images/meng_icons.svg#meng_icon_star"></use></svg>
+          <div><strong id="meng_stat_recipes">—</strong><span>收录菜谱（道）</span></div>
+        </div>
+        <div class="meng_home-stat">
+          <svg class="meng_icon" aria-hidden="true"><use href="images/meng_icons.svg#meng_icon_plate"></use></svg>
+          <div><strong id="meng_stat_categories">—</strong><span>美食分类（个）</span></div>
+        </div>
+        <div class="meng_home-stat">
+          <svg class="meng_icon" aria-hidden="true"><use href="images/meng_icons.svg#meng_icon_clock"></use></svg>
+          <div><strong id="meng_stat_minutes">—</strong><span>平均耗时（分钟）</span></div>
+        </div>
+        <div class="meng_home-stat">
+          <svg class="meng_icon" aria-hidden="true"><use href="images/meng_icons.svg#meng_icon_heart"></use></svg>
+          <div><strong id="meng_stat_favs">—</strong><span>累计收藏（次）</span></div>
         </div>
       </div>
-      <div class="meng_api-bar">
-        <span class="meng_api-method">GET</span>
-        <a data-meng-api="/api/health" href="/api/health">/api/health</a>
+
+      <!-- 热门分类 -->
+      <section class="meng_section">
+        <div class="meng_section-head">
+          <h2 class="meng_section-title">热门分类<small>按口味与食材归档，先想清楚今天想吃什么</small></h2>
+          <a class="meng_more" href="list.html">查看全部菜谱 →</a>
+        </div>
+        <div id="meng_category_box">
+          <div class="meng_loading">分类加载中…</div>
+        </div>
+      </section>
+
+      <!-- 精选菜谱 -->
+      <section class="meng_section">
+        <div class="meng_section-head">
+          <h2 class="meng_section-title">精选菜谱<small>编辑手工挑选，步骤完整、成功率高的家常做法</small></h2>
+          <a class="meng_more" href="list.html">更多菜谱 →</a>
+        </div>
+        <div id="meng_featured_box">
+          <div class="meng_loading">精选菜谱加载中…</div>
+        </div>
+      </section>
+
+      <!-- 地方风味 Tab -->
+      <section class="meng_section">
+        <div class="meng_section-head">
+          <h2 class="meng_section-title">地方风味<small>川菜、粤菜与西餐，不同地域的火候哲学</small></h2>
+          <a class="meng_more" href="list.html">按分类筛选 →</a>
+        </div>
+        <div class="meng_tabs" id="meng_flavor_tabs">
+          <button class="meng_tab meng_active" type="button" data-meng-category="5">川菜 · 麻辣鲜香</button>
+          <button class="meng_tab" type="button" data-meng-category="6">粤菜 · 清鲜本味</button>
+          <button class="meng_tab" type="button" data-meng-category="7">西餐 · 周末仪式感</button>
+        </div>
+        <div id="meng_flavor_panels">
+          <div class="meng_tab-panel meng_active" data-meng-category="5">
+            <div class="meng_loading">菜谱加载中…</div>
+          </div>
+          <div class="meng_tab-panel" data-meng-category="6">
+            <div class="meng_loading">菜谱加载中…</div>
+          </div>
+          <div class="meng_tab-panel" data-meng-category="7">
+            <div class="meng_loading">菜谱加载中…</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 美食画廊 -->
+      <section class="meng_section">
+        <div class="meng_section-head">
+          <h2 class="meng_section-title">美食画廊<small>镜头下的锅气与色彩，点开即可查看完整做法</small></h2>
+          <a class="meng_more" href="search.html">去搜索菜谱 →</a>
+        </div>
+        <div class="meng_gallery">
+          <figure>
+            <img src="images/meng_recipe_1.svg" alt="香煎牛排配芦笋" />
+            <figcaption>香煎牛排配芦笋</figcaption>
+            <a class="meng_gallery-link" href="detail.html?id=1" aria-label="查看香煎牛排配芦笋"></a>
+          </figure>
+          <figure>
+            <img src="images/meng_recipe_2.svg" alt="黑椒牛柳意面" />
+            <figcaption>黑椒牛柳意面</figcaption>
+            <a class="meng_gallery-link" href="detail.html?id=2" aria-label="查看黑椒牛柳意面"></a>
+          </figure>
+          <figure>
+            <img src="images/meng_recipe_3.svg" alt="迷迭香烤牛排配时蔬" />
+            <figcaption>迷迭香烤牛排配时蔬</figcaption>
+            <a class="meng_gallery-link" href="detail.html?id=3" aria-label="查看迷迭香烤牛排配时蔬"></a>
+          </figure>
+          <figure>
+            <img src="images/meng_recipe_4.svg" alt="牛油果鸡胸沙拉" />
+            <figcaption>牛油果鸡胸沙拉</figcaption>
+            <a class="meng_gallery-link" href="detail.html?id=4" aria-label="查看牛油果鸡胸沙拉"></a>
+          </figure>
+          <figure>
+            <img src="images/meng_recipe_5.svg" alt="藜麦时蔬沙拉" />
+            <figcaption>藜麦时蔬沙拉</figcaption>
+            <a class="meng_gallery-link" href="detail.html?id=5" aria-label="查看藜麦时蔬沙拉"></a>
+          </figure>
+          <figure>
+            <img src="images/meng_recipe_6.svg" alt="轻乳酪芝士蛋糕" />
+            <figcaption>轻乳酪芝士蛋糕</figcaption>
+            <a class="meng_gallery-link" href="detail.html?id=6" aria-label="查看轻乳酪芝士蛋糕"></a>
+          </figure>
+          <figure>
+            <img src="images/meng_recipe_7.svg" alt="玛格丽特披萨" />
+            <figcaption>玛格丽特披萨</figcaption>
+            <a class="meng_gallery-link" href="detail.html?id=7" aria-label="查看玛格丽特披萨"></a>
+          </figure>
+          <figure>
+            <img src="images/meng_recipe_8.svg" alt="手冲黑咖啡" />
+            <figcaption>手冲黑咖啡</figcaption>
+            <a class="meng_gallery-link" href="detail.html?id=8" aria-label="查看手冲黑咖啡"></a>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 引导区 -->
+      <section class="meng_section">
+        <div class="meng_home-cta">
+          <div>
+            <h3>还没想好今晚做什么？</h3>
+            <p>把手边的食材交给 AI 美食助手，或按分类慢慢翻，总有一道菜适合今天的火候与胃口。</p>
+          </div>
+          <div class="meng_home-cta-actions">
+            <a class="meng_btn" href="chat.html">问问 AI 助手</a>
+            <a class="meng_btn meng_btn-ghost" href="list.html">浏览菜谱</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="meng_footer">
+    <div class="meng_container">
+      <div class="meng_footer-inner">
+        <div><h4>舌尖味道</h4><p>记录家常饮食文化，分享家的味道；从食材挑选到火候掌控，帮你做出属于自己的那道菜。</p></div>
+        <div><h4>快速导航</h4><ul><li><a href="index.html">首页</a></li><li><a href="list.html">全部菜谱</a></li><li><a href="search.html">搜索菜谱</a></li><li><a href="chat.html">AI 美食助手</a></li></ul></div>
+        <div><h4>关于本站</h4><ul><li><a href="about.html">关于我们</a></li><li><a href="profile.html">个人中心</a></li><li><a href="login.html">登录</a></li><li><a href="register.html">注册</a></li><li><a href="database.html">数据库连接测试</a></li><li><a href="admin/index.html">管理端首页</a></li></ul></div>
       </div>
-    </section>
+      <div class="meng_footer-bottom">孟梦 · 24002430222 · 高级网页设计 I 三级项目 · 舌尖味道美食分享</div>
+    </div>
+  </footer>
 
-    <footer class="meng_footer">
-      孟梦 · 24002430222 · 科技资讯站 · <strong>Node.js + Express + MySQL + 原生前端</strong>
-    </footer>
-  </div>
-
-  <script src="js/meng_canvas.js"></script>
+  <script src="js/meng_common.js"></script>
   <script src="js/meng_index.js"></script>
 </body>
 </html>

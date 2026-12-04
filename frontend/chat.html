@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<!-- 姓名：【孟梦】 | 学号：【24002430222】 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 美食助手 | 舌尖味道 · 孟梦 24002430222</title>
+  <link rel="icon" href="images/meng_logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/mengmeng.css" />
+  <style>
+    /* AI 助手页专属样式（类名统一 meng_ 前缀） */
+    .meng_ai-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-top: 34px;
+    }
+
+    .meng_ai-api {
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px dashed var(--meng-yellow);
+      background: #fff6ea;
+      font-size: 12.5px;
+      color: var(--meng-brown-light);
+      white-space: nowrap;
+    }
+
+    .meng_ai-api code {
+      color: var(--meng-orange);
+      font-weight: 600;
+      font-family: inherit;
+    }
+
+    .meng_chat-main {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .meng_ai-side {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .meng_tip-btn {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: transparent;
+      text-align: left;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--meng-brown-light);
+      cursor: pointer;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .meng_tip-btn:hover {
+      color: var(--meng-orange);
+      transform: translateX(3px);
+    }
+
+    .meng_ai-recipes {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .meng_ai-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px;
+      border: 1px solid var(--meng-line);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--meng-brown);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .meng_ai-card:hover {
+      border-color: var(--meng-orange);
+      transform: translateY(-2px);
+    }
+
+    .meng_ai-card img {
+      width: 58px;
+      height: 44px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .meng_ai-card b {
+      display: block;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .meng_ai-card span {
+      font-size: 12px;
+      color: var(--meng-brown-light);
+    }
+
+    .meng_ai-local {
+      display: block;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--meng-line);
+      font-size: 12px;
+      color: #9c8a7b;
+    }
+
+    .meng_ai-typing {
+      color: #9c8a7b;
+      font-size: 13px;
+    }
+
+    .meng_ai-form-tip {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #9c8a7b;
+    }
+
+    .meng_ai-tip-list {
+      font-size: 13px;
+      line-height: 1.9;
+      color: var(--meng-brown-light);
+    }
+  </style>
+</head>
+<body>
+  <header class="meng_header">
+    <div class="meng_container meng_header-inner">
+      <a class="meng_logo" href="index.html"><img src="images/meng_logo.svg" alt="舌尖味道" /><span>舌尖味道</span></a>
+      <nav class="meng_nav">
+        <a href="index.html">首页</a>
+        <a href="list.html">全部菜谱</a>
+        <a href="search.html">搜索</a>
+        <a href="chat.html" class="meng_active">AI 助手</a>
+        <a href="about.html">关于</a>
+        <a href="profile.html">我的</a>
+      </nav>
+      <form class="meng_header-search" id="meng_header_search">
+        <input type="text" placeholder="搜索菜谱 / 食材" />
+        <button type="submit" aria-label="搜索">🔍</button>
+      </form>
+      <div id="meng_header_user"></div>
+    </div>
+  </header>
+
+  <main class="meng_container">
+    <div class="meng_ai-head">
+      <h1 class="meng_section-title">AI 美食助手<small>说说你手边的食材、想吃的口味或用餐场景，我从站内菜谱里给出可执行的做法建议</small></h1>
+      <div class="meng_ai-api">接口地址：<code>POST /api/ai/chat</code></div>
+    </div>
+
+    <div class="meng_chat-wrap">
+      <!-- 左侧：对话区 + 输入区 -->
+      <div class="meng_chat-main">
+        <div class="meng_chat-box" id="meng_chat_box">
+          <div class="meng_chat-msg meng_bot">你好，我是舌尖味道的 AI 美食助手。告诉我你手边有哪些食材（比如「鸡胸肉、牛油果」）、想吃的口味，或者你有多少时间做饭，我会从站内菜谱里挑出最接近的做法，并提示用料、火候与替代方案。</div>
+        </div>
+        <form class="meng_chat-input" id="meng_chat_form">
+          <textarea id="meng_chat_text" maxlength="300" placeholder="例如：我有鸡胸肉和牛油果能做什么？（Enter 发送，Shift + Enter 换行，最多 300 字）"></textarea>
+          <button class="meng_btn" type="submit" id="meng_chat_send">发送</button>
+        </form>
+        <div class="meng_ai-form-tip">问题会提交到 /api/ai/chat；配置大模型密钥时走在线回答，未配置时自动降级为站内本地推荐。</div>
+      </div>
+
+      <!-- 右侧：推荐问题与说明 -->
+      <aside class="meng_ai-side">
+        <div class="meng_panel">
+          <div class="meng_panel-title">推荐问题</div>
+          <ul class="meng_chat-tips" id="meng_chat_tips">
+            <li><button class="meng_tip-btn" type="button">我有鸡胸肉和牛油果能做什么</button></li>
+            <li><button class="meng_tip-btn" type="button">适合新手的 15 分钟快手菜</button></li>
+            <li><button class="meng_tip-btn" type="button">减脂期晚餐推荐</button></li>
+            <li><button class="meng_tip-btn" type="button">想喝咖啡怎么搭配甜点</button></li>
+          </ul>
+        </div>
+        <div class="meng_panel">
+          <div class="meng_panel-title">提问小技巧</div>
+          <ul class="meng_ai-tip-list">
+            <li>· 写清食材：鸡胸肉、牛油果、西兰花</li>
+            <li>· 写清限制：15 分钟内、少油、减脂</li>
+            <li>· 写清口味：微辣、清淡、偏甜</li>
+            <li>· 只有几样东西也能问，助手会做替代</li>
+          </ul>
+          <div class="meng_notice" style="margin-top: 16px;">
+            <span>💡</span>
+            <span>回答中的菜谱卡片可点击，直接进入 <b>detail.html</b> 查看用料与分步做法。</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="meng_footer">
+    <div class="meng_container">
+      <div class="meng_footer-inner">
+        <div><h4>舌尖味道</h4><p>记录家常饮食文化，分享家的味道；从食材挑选到火候掌控，帮你做出属于自己的那道菜。</p></div>
+        <div><h4>快速导航</h4><ul><li><a href="index.html">首页</a></li><li><a href="list.html">全部菜谱</a></li><li><a href="search.html">搜索菜谱</a></li><li><a href="chat.html">AI 美食助手</a></li></ul></div>
+        <div><h4>关于本站</h4><ul><li><a href="about.html">关于我们</a></li><li><a href="profile.html">个人中心</a></li><li><a href="admin/index.html">管理端首页</a></li></ul></div>
+      </div>
+      <div class="meng_footer-bottom">孟梦 · 24002430222 · 高级网页设计 I 三级项目 · 舌尖味道美食分享</div>
+    </div>
+  </footer>
+
+  <script src="js/meng_common.js"></script>
+  <script src="js/meng_chat.js"></script>
+</body>
+</html>

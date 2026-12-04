@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!-- 姓名：【孟梦】 | 学号：【24002430222】 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>全部菜谱 | 舌尖味道</title>
+  <link rel="icon" href="images/meng_logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/mengmeng.css" />
+  <style>
+    /* 列表页专用补充样式（全部使用 meng_ 前缀类名） */
+    .meng_page-head {
+      margin: 26px 0 18px;
+    }
+
+    .meng_category-list.meng_category-list-wide {
+      grid-template-columns: repeat(9, 1fr);
+      gap: 12px;
+      flex: 1 1 100%;
+    }
+
+    .meng_filter-search {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 100%;
+    }
+
+    .meng_list-note {
+      font-size: 13px;
+      color: #8b7767;
+    }
+  </style>
+</head>
+<body>
+  <header class="meng_header">
+    <div class="meng_container meng_header-inner">
+      <a class="meng_logo" href="index.html"><img src="images/meng_logo.svg" alt="舌尖味道" /><span>舌尖味道</span></a>
+      <nav class="meng_nav">
+        <a href="index.html">首页</a>
+        <a href="list.html" class="meng_active">全部菜谱</a>
+        <a href="search.html">搜索</a>
+        <a href="chat.html">AI 助手</a>
+        <a href="about.html">关于</a>
+        <a href="profile.html">我的</a>
+      </nav>
+      <form class="meng_header-search" id="meng_header_search">
+        <input type="text" placeholder="搜索菜谱 / 食材" />
+        <button type="submit" aria-label="搜索">🔍</button>
+      </form>
+      <div id="meng_header_user"></div>
+    </div>
+  </header>
+
+  <main class="meng_container">
+    <div class="meng_page-head">
+      <h1 class="meng_section-title">全部菜谱<small>先按分类筛选，也可以直接搜索菜名或食材，找到今天想吃的那一道</small></h1>
+    </div>
+
+    <!-- 分类 + 关键词筛选 -->
+    <div class="meng_filter">
+      <span class="meng_filter-label">分类筛选</span>
+      <div class="meng_category-list meng_category-list-wide" id="meng_category_list"></div>
+      <div class="meng_filter-search">
+        <input type="text" id="meng_kw_input" placeholder="输入菜名或食材，如：牛排、番茄、咖啡" />
+        <button class="meng_btn meng_btn-sm" type="button" id="meng_kw_btn">搜索</button>
+      </div>
+    </div>
+
+    <div class="meng_section-head">
+      <h2 class="meng_section-title" id="meng_list_title">菜谱列表<small id="meng_list_sub">加载中…</small></h2>
+    </div>
+
+    <!-- 菜谱卡片网格 -->
+    <div class="meng_grid-3" id="meng_list_grid"></div>
+    <div id="meng_list_state"></div>
+
+    <!-- 分页 -->
+    <div class="meng_pagination" id="meng_pagination"></div>
+  </main>
+
+  <footer class="meng_footer">
+    <div class="meng_container">
+      <div class="meng_footer-inner">
+        <div><h4>舌尖味道</h4><p>记录家常饮食文化，分享家的味道；从食材挑选到火候掌控，帮你做出属于自己的那道菜。</p></div>
+        <div><h4>快速导航</h4><ul><li><a href="index.html">首页</a></li><li><a href="list.html">全部菜谱</a></li><li><a href="search.html">搜索菜谱</a></li><li><a href="chat.html">AI 美食助手</a></li></ul></div>
+        <div><h4>关于本站</h4><ul><li><a href="about.html">关于我们</a></li><li><a href="profile.html">个人中心</a></li><li><a href="admin/index.html">管理端首页</a></li></ul></div>
+      </div>
+      <div class="meng_footer-bottom">孟梦 · 24002430222 · 高级网页设计 I 三级项目 · 舌尖味道美食分享</div>
+    </div>
+  </footer>
+
+  <script src="js/meng_common.js"></script>
+  <script src="js/meng_list.js"></script>
+</body>
+</html>

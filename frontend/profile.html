@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<!-- 姓名：【孟梦】 | 学号：【24002430222】 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我的 | 舌尖味道 · 孟梦 24002430222</title>
+  <link rel="icon" href="images/meng_logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/mengmeng.css" />
+</head>
+<body>
+  <header class="meng_header">
+    <div class="meng_container meng_header-inner">
+      <a class="meng_logo" href="index.html"><img src="images/meng_logo.svg" alt="舌尖味道" /><span>舌尖味道</span></a>
+      <nav class="meng_nav">
+        <a href="index.html">首页</a>
+        <a href="list.html">全部菜谱</a>
+        <a href="search.html">搜索</a>
+        <a href="chat.html">AI 助手</a>
+        <a href="about.html">关于</a>
+        <a href="profile.html" class="meng_active">我的</a>
+      </nav>
+      <form class="meng_header-search" id="meng_header_search">
+        <input type="text" placeholder="搜索菜谱 / 食材" />
+        <button type="submit" aria-label="搜索">🔍</button>
+      </form>
+      <div id="meng_header_user"></div>
+    </div>
+  </header>
+
+  <main class="meng_container">
+    <!-- 未登录提示 -->
+    <section class="meng_panel" id="meng_profile_guest" hidden style="margin-top: 26px; text-align: center; padding: 60px 26px;">
+      <div class="meng_panel-title">请先登录</div>
+      <p style="color: var(--meng-brown-light); margin-bottom: 20px;">登录后即可查看个人资料、我的收藏与浏览历史。</p>
+      <a class="meng_btn" href="login.html?redirect=profile.html">去登录</a>
+      <a class="meng_btn meng_btn-ghost" href="register.html" style="margin-left: 10px;">注册新账号</a>
+    </section>
+
+    <!-- 已登录内容 -->
+    <div id="meng_profile_main" hidden>
+      <section class="meng_profile-head">
+        <img id="meng_profile_avatar" src="images/meng_avatar_1.svg" alt="用户头像" />
+        <div>
+          <div class="meng_profile-name" id="meng_profile_nickname">-</div>
+          <div class="meng_profile-sub">用户名：<span id="meng_profile_username">-</span> · 注册于 <span id="meng_profile_join">-</span></div>
+          <div class="meng_profile-sub" id="meng_profile_role">角色：普通用户</div>
+        </div>
+        <div class="meng_profile-stats">
+          <div><strong id="meng_stat_fav">0</strong><span>收藏菜谱</span></div>
+          <div><strong id="meng_stat_view">0</strong><span>浏览历史</span></div>
+        </div>
+      </section>
+
+      <div class="meng_profile-grid">
+        <aside class="meng_side-menu">
+          <a href="#meng_panel_info" class="meng_active" data-meng-target="meng_panel_info">
+            <svg class="meng_icon" aria-hidden="true"><use href="images/meng_icons.svg#meng_icon_user"></use></svg>
+            <span>个人资料</span>
+          </a>
+          <a href="#meng_panel_fav" data-meng-target="meng_panel_fav">
+            <svg class="meng_icon" aria-hidden="true"><use href="images/meng_icons.svg#meng_icon_heart"></use></svg>
+            <span>我的收藏</span>
+          </a>
+          <a href="#meng_panel_view" data-meng-target="meng_panel_view">
+            <svg class="meng_icon" aria-hidden="true"><use href="images/meng_icons.svg#meng_icon_clock"></use></svg>
+            <span>浏览历史</span>
+          </a>
+          <a href="admin/index.html" id="meng_menu_admin">
+            <svg class="meng_icon" aria-hidden="true"><use href="images/meng_icons.svg#meng_icon_admin"></use></svg>
+            <span>管理端首页</span>
+          </a>
+          <a href="#" id="meng_menu_logout">
+            <svg class="meng_icon" aria-hidden="true"><use href="images/meng_icons.svg#meng_icon_logout"></use></svg>
+            <span>退出登录</span>
+          </a>
+        </aside>
+
+        <div style="display: grid; gap: 20px; align-content: start;">
+          <!-- 个人资料 -->
+          <section class="meng_panel" id="meng_panel_info">
+            <div class="meng_panel-title">个人资料</div>
+            <table class="meng_table">
+              <tbody>
+                <tr><th style="width: 140px;">昵称</th><td id="meng_info_nickname">-</td></tr>
+                <tr><th>用户名</th><td id="meng_info_username">-</td></tr>
+                <tr><th>手机号</th><td id="meng_info_phone">-</td></tr>
+                <tr><th>账号角色</th><td id="meng_info_role">-</td></tr>
+                <tr><th>注册时间</th><td id="meng_info_time">-</td></tr>
+                <tr><th>收藏菜谱</th><td id="meng_info_fav">0 道</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- 我的收藏 -->
+          <section class="meng_panel" id="meng_panel_fav">
+            <div class="meng_panel-title">我的收藏 <span id="meng_fav_count" style="font-size: 13px; font-weight: 400; color: var(--meng-brown-light);">0 道</span></div>
+            <div id="meng_fav_box">
+              <div class="meng_loading">收藏加载中…</div>
+            </div>
+          </section>
+
+          <!-- 浏览历史 -->
+          <section class="meng_panel" id="meng_panel_view">
+            <div class="meng_panel-title">浏览历史</div>
+            <div id="meng_view_box">
+              <div class="meng_loading">浏览历史加载中…</div>
+            </div>
+          </section>
+
+          <!-- 设置与入口 -->
+          <section class="meng_panel" id="meng_panel_admin">
+            <div class="meng_panel-title">设置与入口</div>
+            <div class="meng_notice">
+              <span>管理端首页：</span>
+              <a href="admin/index.html" id="meng_notice_admin">http://localhost:222/admin/index.html</a>
+              <span>（仅管理员可进入）</span>
+            </div>
+            <p style="margin-top: 14px; font-size: 13px; color: var(--meng-brown-light);">
+              当前账号角色：<strong id="meng_notice_role">-</strong>。普通用户点击该入口会提示「需要管理员账号」，管理员账号登录后可直接进入后台管理。
+            </p>
+            <div style="margin-top: 14px;">
+              <button class="meng_btn meng_btn-ghost meng_btn-sm" type="button" id="meng_logout_btn">退出登录</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="meng_footer">
+    <div class="meng_container">
+      <div class="meng_footer-inner">
+        <div><h4>舌尖味道</h4><p>记录家常饮食文化，分享家的味道；从食材挑选到火候掌控，帮你做出属于自己的那道菜。</p></div>
+        <div><h4>快速导航</h4><ul><li><a href="index.html">首页</a></li><li><a href="list.html">全部菜谱</a></li><li><a href="search.html">搜索菜谱</a></li><li><a href="chat.html">AI 美食助手</a></li></ul></div>
+        <div><h4>关于本站</h4><ul><li><a href="about.html">关于我们</a></li><li><a href="profile.html">个人中心</a></li><li><a href="admin/index.html">管理端首页</a></li></ul></div>
+      </div>
+      <div class="meng_footer-bottom">孟梦 · 24002430222 · 高级网页设计 I 三级项目 · 舌尖味道美食分享</div>
+    </div>
+  </footer>
+
+  <script src="js/meng_common.js"></script>
+  <script src="js/meng_profile.js"></script>
+</body>
+</html>

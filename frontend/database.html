@@ -1,67 +1,81 @@
 <!DOCTYPE html>
-<!-- 姓名：【孟梦】 | 学号：【24002430222】 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash -->
+<!-- 姓名：【孟梦】 | 学号：【24002430222】 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>数据库连接测试 | 孟梦 24002430222</title>
+  <title>数据库连接测试 | 舌尖味道</title>
   <link rel="icon" href="images/meng_logo.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="css/meng_style.css" />
+  <link rel="stylesheet" href="css/mengmeng.css" />
+  <style>
+    /* 数据库测试页专用样式，meng_ 前缀 */
+    .meng_db-result {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: #2f241c;
+      color: #d9f2e0;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12.5px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      word-break: break-all;
+      max-height: 300px;
+      overflow: auto;
+    }
+  </style>
 </head>
 <body>
-  <canvas id="meng_canvas"></canvas>
-
-  <div class="meng_page">
-    <header class="meng_topbar">
-      <div class="meng_brand">
-        <img class="meng_brand-logo" src="images/meng_logo.svg" alt="孟梦 头像标识" />
-        <div>
-          <div class="meng_brand-name">数据库连接测试</div>
-          <div class="meng_brand-desc">MySQL · 孟梦 24002430222</div>
-        </div>
-      </div>
-      <nav class="meng_topbar-links">
+  <header class="meng_header">
+    <div class="meng_container meng_header-inner">
+      <a class="meng_logo" href="index.html"><img src="images/meng_logo.svg" alt="舌尖味道" /><span>舌尖味道</span></a>
+      <nav class="meng_nav">
         <a href="index.html">首页</a>
-        <a href="database.html" class="meng_active">数据库测试</a>
+        <a href="list.html">全部菜谱</a>
+        <a href="search.html">搜索</a>
+        <a href="chat.html">AI 助手</a>
+        <a href="about.html">关于</a>
+        <a href="profile.html">我的</a>
       </nav>
-    </header>
+      <div id="meng_header_user"></div>
+    </div>
+  </header>
 
-    <section class="meng_panel">
-      <div class="meng_panel-head">
-        <div>
-          <div class="meng_panel-title">输入 MySQL 账号密码进行连接</div>
-          <div class="meng_panel-sub">成功与失败都会在下方给出明确提示，并在浏览器控制台输出结果</div>
-        </div>
-      </div>
+  <main class="meng_container" style="padding: 34px 0 20px;">
+    <section class="meng_panel" style="max-width: 720px;">
+      <h2 class="meng_panel-title">数据库连接测试</h2>
+      <p style="font-size: 13px; color: var(--meng-brown-light); margin-bottom: 18px;">
+        输入 MySQL 用户名与密码测试连接，成功与失败都会给出提示，结果同时输出到浏览器控制台。
+        默认账号为 root / root，若本机密码不同请修改后重试。
+      </p>
+      <p style="font-size: 13px; color: var(--meng-brown-light); margin-bottom: 18px;">
+        接口地址：<code>POST /api/db/test</code>
+      </p>
 
-      <div class="meng_api-bar">
-        <span class="meng_api-method">POST</span>
-        <a id="meng_db_api" href="/api/db/test">/api/db/test</a>
-      </div>
-
-      <form class="meng_form" id="meng_db_form" autocomplete="off">
-        <div class="meng_field">
+      <form id="meng_db_form" autocomplete="off">
+        <div class="meng_form-item">
           <label for="meng_user">数据库用户名</label>
-          <input id="meng_user" name="meng_user" type="text" value="root" placeholder="默认 root" />
+          <input class="meng_input" id="meng_user" type="text" value="root" placeholder="默认 root" />
         </div>
-        <div class="meng_field">
+        <div class="meng_form-item">
           <label for="meng_password">数据库密码</label>
-          <input id="meng_password" name="meng_password" type="password" value="root" placeholder="默认 root" />
+          <input class="meng_input" id="meng_password" type="password" value="root" placeholder="默认 root" />
         </div>
         <button class="meng_btn" id="meng_submit" type="submit">测试连接</button>
-        <p class="meng_hint">默认账号为 root / root；若本机 MySQL 密码不同，请修改后重新测试。</p>
       </form>
 
-      <div class="meng_msg" id="meng_msg"></div>
-      <pre class="meng_result" id="meng_result"></pre>
+      <div class="meng_form-tip" id="meng_msg"></div>
+      <pre class="meng_db-result" id="meng_result"></pre>
     </section>
+  </main>
 
-    <footer class="meng_footer">
-      孟梦 · 24002430222 · 数据库连接测试页 · <strong>Express + mysql2</strong>
-    </footer>
-  </div>
+  <footer class="meng_footer">
+    <div class="meng_container">
+      <div class="meng_footer-bottom">孟梦 · 24002430222 · 数据库连接测试页 · 舌尖味道美食分享</div>
+    </div>
+  </footer>
 
-  <script src="js/meng_canvas.js"></script>
+  <script src="js/meng_common.js"></script>
   <script src="js/meng_database.js"></script>
 </body>
 </html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!-- 姓名：【孟梦】 | 学号：【24002430222】 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>登录 | 舌尖味道 · 孟梦 24002430222</title>
+  <link rel="icon" href="images/meng_logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/mengmeng.css" />
+</head>
+<body>
+  <header class="meng_header">
+    <div class="meng_container meng_header-inner">
+      <a class="meng_logo" href="index.html"><img src="images/meng_logo.svg" alt="舌尖味道" /><span>舌尖味道</span></a>
+      <nav class="meng_nav">
+        <a href="index.html">首页</a>
+        <a href="list.html">全部菜谱</a>
+        <a href="search.html">搜索</a>
+        <a href="chat.html">AI 助手</a>
+        <a href="about.html">关于</a>
+        <a href="profile.html">我的</a>
+      </nav>
+      <form class="meng_header-search" id="meng_header_search">
+        <input type="text" placeholder="搜索菜谱 / 食材" />
+        <button type="submit" aria-label="搜索">🔍</button>
+      </form>
+      <div id="meng_header_user"></div>
+    </div>
+  </header>
+
+  <main class="meng_container">
+    <div class="meng_auth-wrap">
+      <div class="meng_auth-visual">
+        <img src="images/meng_banner_1.svg" alt="舌尖味道 · 家常好味道" />
+      </div>
+
+      <section class="meng_auth-card">
+        <h1 class="meng_auth-title">登录舌尖味道</h1>
+        <p class="meng_auth-sub">登录后即可收藏菜谱、参与评论，并在个人中心查看浏览记录。</p>
+
+        <form id="meng_login_form" novalidate>
+          <div class="meng_form-item">
+            <label for="meng_username">用户名</label>
+            <input class="meng_input" id="meng_username" name="meng_username" type="text"
+                   placeholder="3-16 位，字母开头，可含数字与下划线" autocomplete="username" />
+            <div class="meng_error-text" id="meng_username_error"></div>
+          </div>
+
+          <div class="meng_form-item">
+            <label for="meng_password">密码</label>
+            <input class="meng_input" id="meng_password" name="meng_password" type="password"
+                   placeholder="6-20 位密码" autocomplete="current-password" />
+            <div class="meng_error-text" id="meng_password_error"></div>
+          </div>
+
+          <button class="meng_btn" id="meng_login_submit" type="submit" style="width: 100%; margin-top: 6px;">登录</button>
+          <div class="meng_form-tip" id="meng_login_tip"></div>
+        </form>
+
+        <div class="meng_auth-foot">还没有账号？<a id="meng_register_link" href="register.html">去注册</a></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="meng_footer">
+    <div class="meng_container">
+      <div class="meng_footer-inner">
+        <div><h4>舌尖味道</h4><p>记录家常饮食文化，分享家的味道；从食材挑选到火候掌控，帮你做出属于自己的那道菜。</p></div>
+        <div><h4>快速导航</h4><ul><li><a href="index.html">首页</a></li><li><a href="list.html">全部菜谱</a></li><li><a href="search.html">搜索菜谱</a></li><li><a href="chat.html">AI 美食助手</a></li></ul></div>
+        <div><h4>关于本站</h4><ul><li><a href="about.html">关于我们</a></li><li><a href="profile.html">个人中心</a></li><li><a href="admin/index.html">管理端首页</a></li></ul></div>
+      </div>
+      <div class="meng_footer-bottom">孟梦 · 24002430222 · 高级网页设计 I 三级项目 · 舌尖味道美食分享</div>
+    </div>
+  </footer>
+
+  <script src="js/meng_common.js"></script>
+  <script src="js/meng_login.js"></script>
+</body>
+</html>

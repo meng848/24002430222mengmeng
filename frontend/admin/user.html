@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<!-- 姓名：【孟梦】 | 学号：【24002430222】 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>用户管理 | 舌尖味道管理端</title>
+  <link rel="icon" href="../images/meng_logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../css/mengmeng.css" />
+</head>
+<body class="meng_admin-body">
+  <div class="meng_admin-layout">
+    <aside class="meng_admin-side">
+      <div class="meng_admin-logo"><img src="../images/meng_logo.svg" alt="logo" /><span>舌尖味道 · 管理端</span></div>
+      <a href="index.html">📊 仪表盘</a>
+      <a href="recipe.html">🍽️ 菜谱管理</a>
+      <a href="category.html">🗂️ 分类管理</a>
+      <a href="user.html" class="meng_active">👤 用户管理</a>
+      <a href="../index.html" target="_blank">🏠 前台首页</a>
+      <a href="#" id="meng_admin_logout">↩ 退出登录</a>
+    </aside>
+
+    <main class="meng_admin-main">
+      <div class="meng_admin-topbar">
+        <h1>用户管理</h1>
+        <div class="meng_admin-user">
+          <img class="meng_avatar" id="meng_admin_avatar" src="../images/meng_avatar_1.svg" alt="头像" />
+          <span id="meng_admin_nickname">管理员昵称</span>
+        </div>
+      </div>
+
+      <div class="meng_table-toolbar">
+        <input id="meng_user_kw" type="text" placeholder="按用户名 / 昵称搜索" />
+        <button class="meng_btn meng_btn-sm meng_btn-ghost" id="meng_user_search" type="button">🔍 搜索</button>
+        <button class="meng_btn meng_btn-sm" id="meng_user_add" type="button">＋ 新增用户</button>
+        <span id="meng_user_total" style="margin-left: auto; font-size: 13px; color: #6b5a4d;">共 0 条</span>
+      </div>
+
+      <div class="meng_table-wrap">
+        <table class="meng_table">
+          <thead>
+            <tr>
+              <th>头像</th>
+              <th>用户名</th>
+              <th>昵称</th>
+              <th>手机号</th>
+              <th>角色</th>
+              <th>注册时间</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="meng_user_body">
+            <tr><td colspan="7"><div class="meng_loading">加载中…</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="meng_pagination" id="meng_user_pagination"></div>
+    </main>
+  </div>
+
+  <!-- 新增用户弹窗 -->
+  <div class="meng_modal-mask" id="meng_user_add_modal">
+    <div class="meng_modal-card">
+      <div class="meng_modal-head">
+        <h3>新增用户</h3>
+        <button class="meng_modal-close" type="button" id="meng_user_add_close">×</button>
+      </div>
+      <div class="meng_form-grid">
+        <div class="meng_form-item">
+          <label for="meng_user_add_username">用户名 *</label>
+          <input class="meng_input" id="meng_user_add_username" type="text" placeholder="字母开头，3-16 位字母数字下划线" />
+        </div>
+        <div class="meng_form-item">
+          <label for="meng_user_add_nickname">昵称</label>
+          <input class="meng_input" id="meng_user_add_nickname" type="text" placeholder="如：小孟" />
+        </div>
+        <div class="meng_form-item">
+          <label for="meng_user_add_password">密码 *</label>
+          <input class="meng_input" id="meng_user_add_password" type="password" placeholder="至少 6 位" />
+        </div>
+        <div class="meng_form-item">
+          <label for="meng_user_add_phone">手机号</label>
+          <input class="meng_input" id="meng_user_add_phone" type="text" placeholder="11 位手机号" />
+        </div>
+        <div class="meng_form-item">
+          <label for="meng_user_add_role">角色</label>
+          <select class="meng_input" id="meng_user_add_role">
+            <option value="user">普通用户</option>
+            <option value="admin">管理员</option>
+          </select>
+        </div>
+      </div>
+      <div class="meng_modal-foot">
+        <button class="meng_btn meng_btn-sm meng_btn-ghost" type="button" id="meng_user_add_cancel">取消</button>
+        <button class="meng_btn meng_btn-sm" type="button" id="meng_user_add_save">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 编辑用户弹窗 -->
+  <div class="meng_modal-mask" id="meng_user_edit_modal">
+    <div class="meng_modal-card">
+      <div class="meng_modal-head">
+        <h3 id="meng_user_edit_title">编辑用户</h3>
+        <button class="meng_modal-close" type="button" id="meng_user_edit_close">×</button>
+      </div>
+      <div class="meng_form-grid">
+        <div class="meng_form-item">
+          <label for="meng_user_edit_nickname">昵称</label>
+          <input class="meng_input" id="meng_user_edit_nickname" type="text" />
+        </div>
+        <div class="meng_form-item">
+          <label for="meng_user_edit_phone">手机号</label>
+          <input class="meng_input" id="meng_user_edit_phone" type="text" />
+        </div>
+        <div class="meng_form-item">
+          <label for="meng_user_edit_role">角色</label>
+          <select class="meng_input" id="meng_user_edit_role">
+            <option value="user">普通用户</option>
+            <option value="admin">管理员</option>
+          </select>
+        </div>
+        <div class="meng_form-item">
+          <label for="meng_user_edit_password">新密码（可空，留空不修改）</label>
+          <input class="meng_input" id="meng_user_edit_password" type="password" placeholder="至少 6 位，留空表示不修改" />
+        </div>
+      </div>
+      <div class="meng_modal-foot">
+        <button class="meng_btn meng_btn-sm meng_btn-ghost" type="button" id="meng_user_edit_cancel">取消</button>
+        <button class="meng_btn meng_btn-sm" type="button" id="meng_user_edit_save">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/meng_common.js"></script>
+  <script src="../js/meng_admin_user.js"></script>
+</body>
+</html>
