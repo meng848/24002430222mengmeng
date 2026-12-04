@@ -62,7 +62,7 @@
 - **THEN** 页面自动跳转 `admin/login.html`
 
 ### Requirement: 数据驱动与接口
-系统 SHALL 提供不少于 5 个前端接口（含列表、详情、搜索），风格接近 RESTful，统一响应 `{ "code": 0, "message": "ok", "data": {} }`，失败时 `code` 非 0。
+系统 SHALL 提供不少于 5 个前端接口（含列表、详情、搜索），风格接近 RESTful，统一响应 `{ "code": 0, "msg": "ok", "data": {} }`，失败时 `code` 非 0。
 
 接口清单：
 
@@ -88,7 +88,7 @@
 
 #### Scenario: 未登录调用管理接口
 - **WHEN** 请求头缺少或携带无效 token 调用 `/api/admin/*`
-- **THEN** 返回 `{ "code": 401, "message": "未登录", "data": null }`，前端跳转登录页
+- **THEN** 返回 `{ "code": 401, "msg": "未登录", "data": null }`，前端跳转登录页
 
 #### Scenario: 分页列表
 - **WHEN** 请求 `/api/recipes/list?page=2&size=6`
