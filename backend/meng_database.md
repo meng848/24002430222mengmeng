@@ -255,3 +255,21 @@ INSERT INTO meng_favorite (meng_user_id, meng_recipe_id, meng_create_time) VALUE
 
 ```
 
+### 2026-12-07 菜谱封面更换为真实照片
+
+说明：`frontend/images/` 下的菜谱封面与轮播图由手绘 SVG 插画替换为写实照片（`meng_recipe_1.jpg` ~ `meng_recipe_12.jpg`、`meng_banner_1.jpg` ~ `meng_banner_3.jpg`），因此把 `meng_recipe` 表中的封面路径统一改为 `.jpg`。
+
+```sql
+USE meng_tech;
+
+-- 2026-12-07 把 12 条菜谱的封面路径从 .svg 改为 .jpg（图片数量与菜谱 id 一一对应）
+UPDATE meng_recipe
+SET meng_cover = CONCAT('images/meng_recipe_', meng_id, '.jpg')
+WHERE meng_id BETWEEN 1 AND 12;
+
+-- 执行后校验：12 条记录应全部为 .jpg
+SELECT meng_id, meng_cover FROM meng_recipe ORDER BY meng_id;
+```
+
+执行结果：`affectedRows = 12`，`meng_id` 1~12 的 `meng_cover` 依次为 `images/meng_recipe_1.jpg` ~ `images/meng_recipe_12.jpg`。
+

@@ -4,7 +4,7 @@
  */
 (function () {
   function meng_admImg(meng_src) {
-    if (!meng_src) return '../images/meng_recipe_1.svg';
+    if (!meng_src) return '../images/meng_recipe_1.jpg';
     return /^https?:\/\//i.test(meng_src) ? meng_src : '../' + meng_src.replace(/^\.?\//, '');
   }
 
@@ -149,7 +149,7 @@
   // ---------- 弹窗 ----------
   function meng_fillForm(meng_recipe) {
     meng_f.title.value = meng_recipe.meng_title || '';
-    meng_f.cover.value = meng_recipe.meng_cover || 'images/meng_recipe_1.svg';
+    meng_f.cover.value = meng_recipe.meng_cover || 'images/meng_recipe_1.jpg';
     meng_f.intro.value = meng_recipe.meng_intro || '';
     meng_f.ingredients.value = meng_recipe.meng_ingredients || '';
     meng_f.steps.value = meng_recipe.meng_steps || '';
@@ -211,7 +211,7 @@
     const meng_payload = {
       meng_title,
       meng_category_id: meng_categoryId,
-      meng_cover: meng_f.cover.value.trim() || 'images/meng_recipe_1.svg',
+      meng_cover: meng_f.cover.value.trim() || 'images/meng_recipe_1.jpg',
       meng_intro: meng_f.intro.value.trim(),
       meng_ingredients: meng_f.ingredients.value.trim(),
       meng_steps: meng_f.steps.value.trim(),

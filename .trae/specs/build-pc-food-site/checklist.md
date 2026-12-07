@@ -1,4 +1,4 @@
-﻿# Checklist
+﻿﻿# Checklist
 
 - [x] 前台页面不少于 8 个（首页、列表、详情、登录、注册、我的、搜索、关于、AI 助手），每页含页头/主体/页脚，`viewport` 设置正确
 - [x] 全部页面为 PC 端布局，1440px 宽度下内容区约 1200px 居中、排版整齐无错位，统一引用 `frontend/css/mengmeng.css`

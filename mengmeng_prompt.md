@@ -124,3 +124,38 @@
 ```
 
 - 执行结果：按批准方案实现「舌尖味道美食分享」并改为 PC 端布局：新建 5 张数据表与测试数据（分类 8、菜谱 12、用户 8、评论 10、收藏 10）；后端 20+ 接口（列表/详情/搜索/推荐、注册登录 token 鉴权、收藏、评论、AI 问答、后台 CRUD 与统计）；前台 9 页（首页轮播+分类+精选+Tab+画廊+canvas、列表、详情、搜索、登录、注册、我的含管理端入口、关于、AI 助手）；后台 5 页（登录、ECharts 仪表盘、菜谱/分类/用户管理）；本地 SVG 插画与图标 sprite、本地 ECharts；更新 readme 与接口/数据库记录。
+
+---
+
+## 记录 6
+
+- 时间：2026-12-07 10:20
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+项目：d:\gaowang\24002430222-孟梦（「舌尖味道」PC 美食网站，原生前端 + Express + MySQL，服务已在 http://localhost:222 运行）。当前所有菜谱封面和轮播图都是手绘 SVG 插画，用户要求换成真实感照片。请完成素材替换，不要改动页面布局、配色和文案。
+
+一、用 GenerateImage 生成照片（必须本地文件，不要任何网络图片/外链）
+生成 12 张菜谱封面 meng_recipe_1.jpg ~ meng_recipe_12.jpg（横向约 4:3，写实美食摄影、自然柔光、浅景深、干净餐盘背景、无文字无水印无人物）：香煎西冷牛排配芦笋、黑椒牛柳意面、迷迭香烤牛排配小土豆胡萝卜、牛油果鸡胸沙拉、藜麦时蔬沙拉、轻乳酪芝士蛋糕切片、玛格丽特披萨、手冲黑咖啡、焦糖拿铁、麻婆豆腐、白切鸡斩件、蒜香西兰花小炒。
+再生成 3 张轮播横幅 meng_banner_1.jpg、meng_banner_2.jpg、meng_banner_3.jpg（宽幅约 16:7，写实场景、左侧/中部留出可放白色文字的空间、无文字）：西式牛排晚餐场景、甜品与咖啡下午茶场景、中式家常菜餐桌场景。
+每张生成后确认文件存在且大小 > 20KB；若某张失败，重试一次，仍失败则记录并在最后汇报。
+
+二、更新数据库封面路径
+USE meng_tech;
+UPDATE meng_recipe SET meng_cover = CONCAT('images/meng_recipe_', meng_id, '.jpg') WHERE meng_id BETWEEN 1 AND 12;
+执行后查询 SELECT meng_id, meng_cover FROM meng_recipe ORDER BY meng_id; 确认 12 条都是 .jpg。把本次执行的 SQL（含注释和时间「2026-12-07」）追加到 backend\meng_database.md 末尾（新增小节「### 2026-12-07 菜谱封面更换为真实照片」，禁止覆盖原内容）。
+
+三、更新前端引用
+1. 在 frontend 目录全局搜索 meng_recipe_ 与 meng_banner_，把所有引用里的 .svg 改成 .jpg（包括 index.html、about.html、login.html、register.html、各 js 文件、后台 js 中默认封面值、frontend/js/meng_common.js 中 meng_img 的兜底默认值）。注意 meng_icons.svg、meng_logo.svg、meng_avatar_*.svg 保持不变。
+2. 替换完成后，删除已不再被引用的 frontend\images\meng_recipe_1.svg ~ meng_recipe_12.svg 与 meng_banner_1.svg ~ meng_banner_3.svg（删除前先确认全项目已无 .svg 引用；保留 meng_logo.svg、meng_icons.svg、meng_avatar_1~8.svg）。
+3. 不要修改 frontend/css/mengmeng.css 的布局与配色（仅可微调 object-fit/object-position 之类的显示细节，且必须保持类名不变）。
+
+四、验证并汇报
+1. Invoke-WebRequest 检查 12 张菜谱图、3 张横幅图均返回 200 且 Content-Type 为 image/jpeg。
+2. 检查 http://localhost:222/api/recipes/list?page=1&size=12 返回的 meng_cover 全部为 .jpg。
+3. 访问 index.html、list.html、detail.html?id=1 返回 200；全站 grep 不再出现 meng_recipe_*.svg / meng_banner_*.svg 引用，也没有 http(s) 外链图片。
+4. 汇报：生成了哪些文件、DB 更新结果、改动过的代码文件清单、删除的 SVG 清单、验证结果。
+```
+
+- 执行结果：用 GenerateImage 生成 15 张写实照片（12 张菜谱封面 2240x1478、3 张轮播 3200x1232，均 >140KB）并裁掉工具自带的右下角水印；meng_recipe 表 12 条 meng_cover 更新为 images/meng_recipe_{id}.jpg（affectedRows=12），SQL 已追加到 backend/meng_database.md；前端 7 个文件与后台默认封面值改为 .jpg 引用，删除 15 个旧 SVG（保留 logo/icons/avatar）；图片、接口与页面全部验证 200。

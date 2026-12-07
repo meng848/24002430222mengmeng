@@ -83,7 +83,7 @@
 
   // 图片地址（数据库存相对路径）
   function meng_img(meng_src) {
-    if (!meng_src) return 'images/meng_recipe_1.svg';
+    if (!meng_src) return 'images/meng_recipe_1.jpg';
     return /^https?:\/\//i.test(meng_src) ? meng_src : meng_src.replace(/^\.?\//, '');
   }
 

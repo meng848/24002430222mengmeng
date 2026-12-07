@@ -84,7 +84,7 @@ async function meng_create(meng_data) {
     [
       meng_data.meng_title,
       meng_data.meng_category_id,
-      meng_data.meng_cover || 'images/meng_recipe_1.svg',
+      meng_data.meng_cover || 'images/meng_recipe_1.jpg',
       meng_data.meng_intro || '',
       meng_data.meng_ingredients || '',
       meng_data.meng_steps || '',
