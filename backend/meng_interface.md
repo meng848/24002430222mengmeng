@@ -281,3 +281,35 @@ GET http://localhost:222/api/gallery?meng_category=智慧城市
 
 ### 已移除接口
 - 2026-12-04 项目切换为美食分享：`/api/news`、`/api/gallery` 已于上一轮删除，现有接口仅 `GET /api/health`、`POST /api/db/test`、美食相关接口与后台接口。
+
+### 2026-12-10 | POST /api/db/test 行为调整（数据库连接测试）
+
+- 接口路径：`POST /api/db/test`
+- HTTP 方法：POST
+- 请求参数：
+  - `meng_user`（string，选填）：数据库用户名，留空时使用后端 `.env` 的 `DB_USER`
+  - `meng_password`（string，选填）：数据库密码，留空时使用后端 `.env` 的 `DB_PASSWORD`
+- 请求示例（使用 .env 配置）：`{ "meng_user": "root", "meng_password": "" }`
+- 请求示例（手动指定）：`{ "meng_user": "root", "meng_password": "自定义密码" }`
+- 响应格式（成功）：
+```json
+{
+  "code": 0,
+  "msg": "数据库连接成功",
+  "data": {
+    "meng_user": "root",
+    "meng_host": "127.0.0.1",
+    "meng_password_length": 8,
+    "meng_password_from_env": true,
+    "meng_server_version": "8.0.30",
+    "meng_database": "meng_tech",
+    "meng_table_count": 5
+  }
+}
+```
+- 响应格式（失败）：
+```json
+{ "code": 1, "msg": "数据库连接失败：Access denied for user 'root'@'localhost' (using password: YES)", "data": { "meng_user": "root", "meng_host": "127.0.0.1" } }
+```
+- 修改时间：2026-12-10
+- 说明：新增 `meng_password_from_env` 字段标识是否使用了 .env 密码；页面 database.html 默认密码置空并提示「留空则使用 .env 中配置的密码」，凭据不出现在前端代码中。

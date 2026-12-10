@@ -6,8 +6,12 @@ const mysql = require('mysql2/promise');
 
 // POST /api/db/test 使用页面传入的用户名、密码测试 MySQL 连接
 async function meng_testConnection(req, res) {
-  const meng_user = (req.body.meng_user || '').trim();
-  const meng_password = typeof req.body.meng_password === 'string' ? req.body.meng_password : '';
+  // 用户名或密码留空时使用 backend/.env 中配置的数据库账号，避免把密码写进页面
+  const meng_inputUser = (req.body.meng_user || '').trim();
+  const meng_inputPassword = typeof req.body.meng_password === 'string' ? req.body.meng_password : '';
+  const meng_user = meng_inputUser || process.env.DB_USER || 'root';
+  const meng_password = meng_inputPassword !== '' ? meng_inputPassword : process.env.DB_PASSWORD || '';
+  const meng_passwordFromEnv = meng_inputPassword === '';
   const meng_host = (req.body.meng_host || '').trim() || process.env.DB_HOST || '127.0.0.1';
   const meng_dbname = process.env.DB_NAME;
 
@@ -36,6 +40,7 @@ async function meng_testConnection(req, res) {
         meng_user,
         meng_host,
         meng_password_length: meng_password.length,
+        meng_password_from_env: meng_passwordFromEnv,
         meng_server_version: meng_versionRows[0].meng_version,
         meng_database: meng_dbname,
         meng_table_count: meng_tableRows[0].meng_table_count

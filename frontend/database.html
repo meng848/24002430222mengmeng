@@ -46,7 +46,7 @@
       <h2 class="meng_panel-title">数据库连接测试</h2>
       <p style="font-size: 13px; color: var(--meng-brown-light); margin-bottom: 18px;">
         输入 MySQL 用户名与密码测试连接，成功与失败都会给出提示，结果同时输出到浏览器控制台。
-        默认账号为 root / root，若本机密码不同请修改后重试。
+        密码留空时自动使用后端 <code>backend/.env</code> 中配置的数据库账号，直接点「测试连接」即可。
       </p>
       <p style="font-size: 13px; color: var(--meng-brown-light); margin-bottom: 18px;">
         接口地址：<code>POST /api/db/test</code>
@@ -59,7 +59,7 @@
         </div>
         <div class="meng_form-item">
           <label for="meng_password">数据库密码</label>
-          <input class="meng_input" id="meng_password" type="password" value="root" placeholder="默认 root" />
+          <input class="meng_input" id="meng_password" type="password" value="" placeholder="留空则使用 .env 中配置的密码" />
         </div>
         <button class="meng_btn" id="meng_submit" type="submit">测试连接</button>
       </form>

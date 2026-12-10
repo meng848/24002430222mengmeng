@@ -159,3 +159,39 @@ UPDATE meng_recipe SET meng_cover = CONCAT('images/meng_recipe_', meng_id, '.jpg
 ```
 
 - 执行结果：用 GenerateImage 生成 15 张写实照片（12 张菜谱封面 2240x1478、3 张轮播 3200x1232，均 >140KB）并裁掉工具自带的右下角水印；meng_recipe 表 12 条 meng_cover 更新为 images/meng_recipe_{id}.jpg（affectedRows=12），SQL 已追加到 backend/meng_database.md；前端 7 个文件与后台默认封面值改为 .jpg 引用，删除 15 个旧 SVG（保留 logo/icons/avatar）；图片、接口与页面全部验证 200。
+
+## 记录 7
+
+- 时间：2026-12-10
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+分为三大类，前端后端和数据库，三个链接，然后数据库连接有点问题
+```
+
+- 执行结果：个人中心「设置与入口」改为「三大入口」，给出前端（index.html）、后端（admin/index.html）、数据库（database.html）三个链接；修复数据库连接测试——/api/db/test 在密码留空时自动使用 backend/.env 中的 DB_USER/DB_PASSWORD（避免把真实密码写进页面），database.html 默认密码置空并更新说明，实测空密码返回 code=0（MySQL 8.0.30、meng_tech、5 张表），错误密码仍返回明确报错。
+
+## 记录 8
+
+- 时间：2026-12-10
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+帮我把首页模仿这个做
+```
+
+- 执行结果：按「美食天下」布局重构首页——新增深色顶部信息条、logo+标语+主导航+搜索框的主头部、250px 金色菜单 + 950px 轮播的首屏、七列两行「今日推荐」卡片网格（接口失败时用本地 12 条数据兜底，接口异常输出 console.error），原分类/精选/Tab/画廊板块整体下移并统一为白底细边框风格，canvas 背景降至 0.22 透明度；修复头部在窄窗口下 logo 与导航重叠、搜索按钮折行问题。仅改动 index.html、mengmeng.css、meng_index.js。
+
+## 记录 9
+
+- 时间：2026-12-10
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+这个首页和以上前端后端连接起来，包括数据库
+```
+
+- 执行结果：结束 3 个卡死且未监听端口的 mysqld 孤儿进程，手动启动 MySQL 8.0.30（3306 已监听）；校验首页依赖接口全部恢复（/api/categories/list 8 条、/api/recipes/list 12 条、分类筛选 3 条、详情正常）；"今日推荐" 去掉真实数据下的兜底补齐，避免标题重复；浏览器实测首页统计 12/8/31/3314、12 张菜谱卡片、8 个分类、6 条精选均来自数据库接口，控制台无报错。

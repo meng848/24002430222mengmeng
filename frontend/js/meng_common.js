@@ -9,6 +9,17 @@
   const meng_HISTORY_KEY = 'meng_search_history';
   const meng_VIEW_KEY = 'meng_view_history';
 
+  // 以 file:// 直接打开页面时接口请求会被浏览器拦截，提示改用后端服务地址
+  if (location.protocol === 'file:') {
+    console.error('[MENG] 当前以 file:// 方式打开，接口无法访问，请改用 http://localhost:222/index.html');
+    document.addEventListener('DOMContentLoaded', () => {
+      const meng_bar = document.createElement('div');
+      meng_bar.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:9999;padding:12px 16px;background:#c0392b;color:#fff;font-size:14px;text-align:center;';
+      meng_bar.textContent = '当前通过本地文件（file://）打开，登录、数据等接口都无法访问，请访问 http://localhost:222/index.html';
+      document.body.appendChild(meng_bar);
+    });
+  }
+
   // 统一 fetch 封装：自动携带 token，统一处理 401
   async function meng_api(meng_path, meng_options = {}) {
     const meng_url = meng_path.startsWith('http') ? meng_path : meng_API_BASE + meng_path;

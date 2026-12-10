@@ -1,9 +1,25 @@
 /**
- * 姓名：【孟梦】 | 学号：【24002430222】 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
- * 首页逻辑：轮播、热门分类、精选菜谱、地方风味 Tab、站点统计、canvas 漂浮粒子背景
+ * 姓名：【孟梦】 | 学号：【24002430222】 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
+ * 首页逻辑：轮播、今日推荐七列网格、热门分类、精选菜谱、地方风味 Tab、站点统计、canvas 漂浮粒子背景
  */
 (function () {
   const meng_CATEGORY_ICONS = ['steak', 'salad', 'cake', 'coffee', 'chili', 'soup', 'plate', 'pan'];
+
+  // 今日推荐静态兜底数据：接口不可用时保证首屏仍是完整的两行卡片
+  const meng_TODAY_FALLBACK = [
+    { meng_title: '香煎西冷牛排配芦笋', meng_cover: 'images/meng_recipe_1.jpg' },
+    { meng_title: '黑椒牛柳意面', meng_cover: 'images/meng_recipe_2.jpg' },
+    { meng_title: '迷迭香烤牛排配时蔬', meng_cover: 'images/meng_recipe_3.jpg' },
+    { meng_title: '牛油果鸡胸沙拉', meng_cover: 'images/meng_recipe_4.jpg' },
+    { meng_title: '藜麦时蔬沙拉', meng_cover: 'images/meng_recipe_5.jpg' },
+    { meng_title: '轻乳酪芝士蛋糕', meng_cover: 'images/meng_recipe_6.jpg' },
+    { meng_title: '玛格丽特披萨', meng_cover: 'images/meng_recipe_7.jpg' },
+    { meng_title: '手冲黑咖啡', meng_cover: 'images/meng_recipe_8.jpg' },
+    { meng_title: '焦糖拿铁', meng_cover: 'images/meng_recipe_9.jpg' },
+    { meng_title: '麻婆豆腐', meng_cover: 'images/meng_recipe_10.jpg' },
+    { meng_title: '白切鸡', meng_cover: 'images/meng_recipe_11.jpg' },
+    { meng_title: '蒜香西兰花小炒', meng_cover: 'images/meng_recipe_12.jpg' }
+  ];
 
   // 转义接口文本，避免直接拼进 HTML 造成结构破坏
   function meng_escape(meng_value) {
@@ -40,6 +56,45 @@
   // 三列菜谱网格
   function meng_recipeGrid(meng_list) {
     return '<div class="meng_grid-3">' + meng_list.map(meng_recipeCard).join('') + '</div>';
+  }
+
+  // ---------------- 今日推荐（七列 × 两行） ----------------
+  function meng_todayCard(meng_item) {
+    return `
+      <a class="meng_today-card" href="detail.html?id=${meng_item.meng_id}">
+        <img src="${meng_escape(meng_item.meng_cover)}" alt="${meng_escape(meng_item.meng_title)}" loading="lazy" />
+        <h3 class="meng_today-title">${meng_escape(meng_item.meng_title)}</h3>
+      </a>`;
+  }
+
+  function meng_renderToday(meng_res) {
+    const meng_box = document.getElementById('meng_today_grid');
+    if (!meng_box) return;
+
+    let meng_cards = [];
+    if (meng_res && meng_res.code === 0) {
+      const meng_list = (meng_res.data && meng_res.data.meng_list) || [];
+      console.log('[MENG] 今日推荐接口数据：', meng_list);
+      meng_cards = meng_list.slice(0, 14).map((meng_row) => ({
+        meng_id: meng_row.meng_id,
+        meng_title: meng_row.meng_title,
+        meng_cover: meng_img(meng_row.meng_cover)
+      }));
+    } else {
+      // 接口失败（如数据库未启动）或返回空列表时，退回本地静态数据
+      console.error('[MENG] 今日推荐接口不可用，使用本地兜底数据：', meng_res && meng_res.msg);
+    }
+
+    // 仅当没有任何真实数据时才用兜底数据补齐两行，避免与接口数据重复
+    if (meng_cards.length === 0) {
+      for (let meng_i = 0; meng_i < 14; meng_i += 1) {
+        const meng_fbIndex = meng_i % meng_TODAY_FALLBACK.length;
+        const meng_fb = meng_TODAY_FALLBACK[meng_fbIndex];
+        meng_cards.push({ meng_id: meng_fbIndex + 1, meng_title: meng_fb.meng_title, meng_cover: meng_fb.meng_cover });
+      }
+    }
+
+    meng_box.innerHTML = '<div class="meng_today-grid">' + meng_cards.map(meng_todayCard).join('') + '</div>';
   }
 
   // 卡片整卡跳转 + 收藏按钮阻止冒泡（统一委托，避免重复绑定）
@@ -86,7 +141,7 @@
 
     function meng_start() {
       meng_stop();
-      meng_timer = setInterval(() => meng_goTo(meng_index + 1), 4000);
+      meng_timer = setInterval(() => meng_goTo(meng_index + 1), 4500);
     }
 
     document.getElementById('meng_banner_prev').addEventListener('click', () => {
@@ -344,9 +399,11 @@
     const meng_results = await Promise.all([
       meng_loadCategories(),
       meng_api('/recipes/list?page=1&size=6'),
-      meng_api('/recipes/list?page=1&size=12')
+      meng_api('/recipes/list?page=1&size=12'),
+      meng_api('/recipes/list?page=1&size=14')
     ]);
 
+    meng_renderToday(meng_results[3]);
     meng_renderFeatured(meng_results[1]);
     meng_renderStats(meng_results[2], meng_results[0]);
     await meng_loadFlavorTabs(meng_results[2]);

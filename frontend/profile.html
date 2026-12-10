@@ -108,16 +108,23 @@
             </div>
           </section>
 
-          <!-- 设置与入口 -->
+          <!-- 三大入口 -->
           <section class="meng_panel" id="meng_panel_admin">
-            <div class="meng_panel-title">设置与入口</div>
+            <div class="meng_panel-title">三大入口</div>
             <div class="meng_notice">
-              <span>管理端首页：</span>
+              <span>前端（用户端）：</span>
+              <a href="index.html" id="meng_notice_front">http://localhost:222/index.html</a>
+            </div>
+            <div class="meng_notice" style="margin-top: 10px;">
+              <span>后端（管理端）：</span>
               <a href="admin/index.html" id="meng_notice_admin">http://localhost:222/admin/index.html</a>
-              <span>（仅管理员可进入）</span>
+            </div>
+            <div class="meng_notice" style="margin-top: 10px;">
+              <span>数据库（连接测试）：</span>
+              <a href="database.html" id="meng_notice_db">http://localhost:222/database.html</a>
             </div>
             <p style="margin-top: 14px; font-size: 13px; color: var(--meng-brown-light);">
-              当前账号角色：<strong id="meng_notice_role">-</strong>。普通用户点击该入口会提示「需要管理员账号」，管理员账号登录后可直接进入后台管理。
+              当前账号角色：<strong id="meng_notice_role">-</strong>。后端管理端仅管理员可进入，普通用户点击会提示「需要管理员账号」；数据库测试页可随时打开，密码留空即使用服务器 .env 配置。
             </p>
             <div style="margin-top: 14px;">
               <button class="meng_btn meng_btn-ghost meng_btn-sm" type="button" id="meng_logout_btn">退出登录</button>
