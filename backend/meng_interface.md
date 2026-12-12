@@ -313,3 +313,47 @@ GET http://localhost:222/api/gallery?meng_category=智慧城市
 ```
 - 修改时间：2026-12-10
 - 说明：新增 `meng_password_from_env` 字段标识是否使用了 .env 密码；页面 database.html 默认密码置空并提示「留空则使用 .env 中配置的密码」，凭据不出现在前端代码中。
+
+### 2026-12-10 | 管理端数据库概览与数据库测试仪表盘
+
+- 新增接口：`GET /api/admin/db/overview`
+- HTTP 方法：GET
+- 请求参数：无（需请求头 `Authorization: Bearer <管理员 token>`）
+- 响应格式：
+```json
+{
+  "code": 0,
+  "msg": "数据库概览查询成功",
+  "data": {
+    "meng_database": "meng_tech",
+    "meng_version": "8.0.30",
+    "meng_user": "root",
+    "meng_host": "127.0.0.1",
+    "meng_table_count": 5,
+    "meng_row_total": 48,
+    "meng_tables": [
+      { "meng_table": "meng_category", "meng_rows": 8 },
+      { "meng_table": "meng_comment", "meng_rows": 10 },
+      { "meng_table": "meng_favorite", "meng_rows": 10 },
+      { "meng_recipe", "meng_rows": 12 }
+    ]
+  }
+}
+```
+- 说明：仅管理员可访问，未登录返回 `{ "code": 401, "msg": "未登录" }`；用于管理端仪表盘「数据库概览」区块。
+- 修改接口：`POST /api/db/test` 成功响应新增 `meng_tables` 字段（各表记录数），供 database.html 连接成功后展示数据库仪表盘。
+- 修改时间：2026-12-10
+
+### 2026-12-10 | 管理端仪表盘新增圆盘仪表盘（菜谱收藏覆盖率）
+
+- 修改接口：`GET /api/admin/stat/overview`
+- HTTP 方法：GET（需 `Authorization: Bearer <管理员 token>`）
+- 响应新增字段：
+  - `meng_totals.meng_favored_recipe_total`：被收藏过的菜谱数（COUNT DISTINCT meng_recipe_id）
+  - `meng_totals.meng_favorite_user_total`：产生收藏行为的用户数（COUNT DISTINCT meng_user_id）
+- 响应示例（节选）：
+```json
+{ "code": 0, "msg": "统计查询成功", "data": { "meng_totals": { "meng_recipe_total": 12, "meng_category_total": 8, "meng_user_total": 8, "meng_comment_total": 10, "meng_favorite_total": 10, "meng_favored_recipe_total": 8, "meng_favorite_user_total": 8 } } }
+```
+- 说明：管理端仪表盘新增「菜谱收藏覆盖率」ECharts gauge 圆盘图表（扇形圆弧 + 橙色渐变 + 灰色底环），覆盖率 = 被收藏菜谱数 / 菜谱总数，当前 8/12 = 67%。
+- 修改时间：2026-12-10

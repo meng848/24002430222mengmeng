@@ -60,5 +60,6 @@ meng_router.delete('/admin/users/:id', meng_requireAdmin, meng_adminController.m
 
 // 后台：仪表盘统计
 meng_router.get('/admin/stat/overview', meng_requireAdmin, meng_adminController.meng_statOverview);
+meng_router.get('/admin/db/overview', meng_requireAdmin, meng_adminController.meng_dbOverview);
 
 module.exports = meng_router;

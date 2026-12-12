@@ -27,10 +27,24 @@ async function meng_testConnection(req, res) {
       allowPublicKeyRetrieval: true
     });
     const [meng_versionRows] = await meng_conn.query('SELECT VERSION() AS meng_version');
-    const [meng_tableRows] = await meng_conn.query(
-      'SELECT COUNT(*) AS meng_table_count FROM information_schema.tables WHERE table_schema = ? AND table_name LIKE ?',
-      [meng_dbname, 'meng_%']
+    const [meng_nameRows] = await meng_conn.query(
+      'SELECT table_name AS meng_table FROM information_schema.tables WHERE table_schema = ? AND table_name LIKE ? ORDER BY table_name ASC',
+      [meng_dbname, 'meng\\_%']
     );
+
+    // 逐表统计记录数，供数据库仪表盘展示（连接未选库，需用 库名.表名 全限定）
+    const meng_tables = [];
+    let meng_tableCount = 0;
+    const meng_dbSafe = /^[A-Za-z0-9_]+$/.test(meng_dbname) ? meng_dbname : '';
+    for (const meng_nameRow of meng_nameRows) {
+      const meng_table = meng_nameRow.meng_table;
+      if (!/^meng_[a-z0-9_]+$/.test(meng_table) || !meng_dbSafe) continue;
+      const [meng_countRows] = await meng_conn.query(
+        'SELECT COUNT(*) AS meng_count FROM `' + meng_dbSafe + '`.`' + meng_table + '`'
+      );
+      meng_tables.push({ meng_table, meng_rows: Number(meng_countRows[0].meng_count) || 0 });
+      meng_tableCount += 1;
+    }
 
     console.log(`[MENG][db] 连接成功：${meng_user}@${meng_host}`);
     res.json({
@@ -43,7 +57,8 @@ async function meng_testConnection(req, res) {
         meng_password_from_env: meng_passwordFromEnv,
         meng_server_version: meng_versionRows[0].meng_version,
         meng_database: meng_dbname,
-        meng_table_count: meng_tableRows[0].meng_table_count
+        meng_table_count: meng_tableCount,
+        meng_tables
       }
     });
   } catch (meng_err) {

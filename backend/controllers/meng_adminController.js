@@ -146,7 +146,9 @@ async function meng_statOverview(req, res) {
          (SELECT COUNT(*) FROM meng_category) AS meng_category_total,
          (SELECT COUNT(*) FROM meng_user) AS meng_user_total,
          (SELECT COUNT(*) FROM meng_comment) AS meng_comment_total,
-         (SELECT COUNT(*) FROM meng_favorite) AS meng_favorite_total`
+         (SELECT COUNT(*) FROM meng_favorite) AS meng_favorite_total,
+         (SELECT COUNT(DISTINCT meng_recipe_id) FROM meng_favorite) AS meng_favored_recipe_total,
+         (SELECT COUNT(DISTINCT meng_user_id) FROM meng_favorite) AS meng_favorite_user_total`
     );
 
     // 补齐近 7 天没有数据的日期
@@ -174,6 +176,45 @@ async function meng_statOverview(req, res) {
   }
 }
 
+async function meng_dbOverview(req, res) {
+  try {
+    const [meng_tableRows] = await mengPool.query(
+      "SELECT table_name AS meng_table FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name LIKE 'meng\\_%' ORDER BY table_name ASC"
+    );
+
+    const meng_tables = [];
+    let meng_rowTotal = 0;
+    for (const meng_row of meng_tableRows) {
+      const meng_name = meng_row.meng_table;
+      // 表名来自 information_schema，仅保留 meng_ 前缀表，避免拼接注入
+      if (!/^meng_[a-z0-9_]+$/.test(meng_name)) continue;
+      const [meng_countRows] = await mengPool.query('SELECT COUNT(*) AS meng_count FROM `' + meng_name + '`');
+      const meng_count = Number(meng_countRows[0].meng_count) || 0;
+      meng_rowTotal += meng_count;
+      meng_tables.push({ meng_table: meng_name, meng_rows: meng_count });
+    }
+
+    const [meng_dbRows] = await mengPool.query('SELECT DATABASE() AS meng_database, VERSION() AS meng_version');
+
+    meng_success(
+      res,
+      {
+        meng_database: meng_dbRows[0].meng_database,
+        meng_version: meng_dbRows[0].meng_version,
+        meng_user: process.env.DB_USER || 'root',
+        meng_host: process.env.DB_HOST || '127.0.0.1',
+        meng_table_count: meng_tables.length,
+        meng_row_total: meng_rowTotal,
+        meng_tables
+      },
+      '数据库概览查询成功'
+    );
+  } catch (meng_err) {
+    console.error('[MENG][admin] 数据库概览失败：', meng_err.message);
+    meng_fail(res, '数据库概览查询失败：' + meng_err.message);
+  }
+}
+
 module.exports = {
   meng_recipeList,
   meng_recipeAdd,
@@ -188,5 +229,6 @@ module.exports = {
   meng_userUpdate,
   meng_userRemove,
   meng_statOverview,
+  meng_dbOverview,
   meng_categoryModel
 };

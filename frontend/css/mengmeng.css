@@ -2236,3 +2236,203 @@ body.meng_page-index .meng_empty {
   font-size: 13px;
   color: var(--meng-ms-gray);
 }
+
+/* ---------- 管理端仪表盘：数据库概览 ---------- */
+.meng_db-overview-info {
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: #6b5a4d;
+}
+
+.meng_db-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.meng_db-table-card {
+  padding: 12px 14px;
+  border: 1px solid #ececec;
+  border-radius: 6px;
+  background: #fffdf9;
+}
+
+.meng_db-table-card strong {
+  display: block;
+  font-size: 20px;
+  color: #e8702a;
+}
+
+.meng_db-table-card span {
+  font-size: 12.5px;
+  color: #6b5a4d;
+}
+
+/* ---------- 管理端仪表盘（参考图）：统计卡片 + 三图表一排 + 最新菜谱 ---------- */
+body.meng_admin-body .meng_dash-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+body.meng_admin-body .meng_dash-stat {
+  position: relative;
+  background: #fff;
+  border: 1px solid #ececec;
+  border-left: 4px solid var(--meng_dash-accent, #ff6b1a);
+  border-radius: 4px;
+  padding: 13px 16px 15px;
+  min-height: 84px;
+  overflow: hidden;
+}
+
+body.meng_admin-body .meng_dash-stat-recipe {
+  --meng_dash-accent: #ff6b1a;
+}
+
+body.meng_admin-body .meng_dash-stat-user {
+  --meng_dash-accent: #22b573;
+}
+
+body.meng_admin-body .meng_dash-stat-category {
+  --meng_dash-accent: #2f6fdb;
+}
+
+body.meng_admin-body .meng_dash-stat-favorite {
+  --meng_dash-accent: #7b5cf0;
+}
+
+body.meng_admin-body .meng_dash-stat-label {
+  display: block;
+  font-size: 12.5px;
+  color: #8a8a8a;
+  line-height: 1.4;
+}
+
+body.meng_admin-body .meng_dash-stat-num {
+  display: block;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-top: 2px;
+  color: #212121;
+}
+
+body.meng_admin-body .meng_dash-stat-extra {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  font-size: 11.5px;
+  color: #ff6b1a;
+  white-space: nowrap;
+}
+
+body.meng_admin-body .meng_dash-card {
+  background: #fff;
+  border: 1px solid #ececec;
+  border-radius: 4px;
+  padding: 14px 16px 16px;
+  margin-top: 16px;
+  min-width: 0;
+}
+
+body.meng_admin-body .meng_dash-charts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+body.meng_admin-body .meng_dash-charts .meng_dash-card {
+  margin-top: 0;
+}
+
+body.meng_admin-body .meng_dash-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+body.meng_admin-body .meng_dash-card-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #2b2b2b;
+}
+
+body.meng_admin-body .meng_dash-chart {
+  width: 100%;
+  height: 230px;
+}
+
+/* 最新菜谱列表 */
+body.meng_admin-body .meng_dash-latest-meta {
+  font-size: 12px;
+  color: #8a8a8a;
+  white-space: nowrap;
+}
+
+body.meng_admin-body .meng_dash-latest-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 6px;
+  border-bottom: 1px solid #f3f3f3;
+  transition: background 0.18s ease;
+}
+
+body.meng_admin-body .meng_dash-latest-row:last-child {
+  border-bottom: none;
+}
+
+body.meng_admin-body .meng_dash-latest-row:hover {
+  background: #fff8f3;
+}
+
+body.meng_admin-body .meng_dash-latest-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 1px;
+}
+
+body.meng_admin-body .meng_dash-latest-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  color: #2b2b2b;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+body.meng_admin-body .meng_dash-badge {
+  flex: none;
+  font-size: 11.5px;
+  line-height: 18px;
+  padding: 1px 8px;
+  border-radius: 3px;
+  color: #ff6b1a;
+  background: #fff2e8;
+}
+
+body.meng_admin-body .meng_dash-badge-off {
+  color: #8a8a8a;
+  background: #f2f2f2;
+}
+
+body.meng_admin-body .meng_dash-latest-empty {
+  padding: 18px 0;
+  font-size: 12.5px;
+  color: #8a8a8a;
+}
+
+/* 数据库概览（管理端仪表盘） */
+body.meng_admin-body .meng_dash-db .meng_dash-card-head {
+  align-items: center;
+}
+
+body.meng_admin-body .meng_dash-db .meng_db-overview-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}

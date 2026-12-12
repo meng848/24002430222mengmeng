@@ -118,13 +118,18 @@
             <div class="meng_notice" style="margin-top: 10px;">
               <span>后端（管理端）：</span>
               <a href="admin/index.html" id="meng_notice_admin">http://localhost:222/admin/index.html</a>
+              <span>（管理员账号 + 密码）</span>
             </div>
             <div class="meng_notice" style="margin-top: 10px;">
               <span>数据库（连接测试）：</span>
               <a href="database.html" id="meng_notice_db">http://localhost:222/database.html</a>
+              <span>（MySQL 账号 + 密码）</span>
             </div>
             <p style="margin-top: 14px; font-size: 13px; color: var(--meng-brown-light);">
-              当前账号角色：<strong id="meng_notice_role">-</strong>。后端管理端仅管理员可进入，普通用户点击会提示「需要管理员账号」；数据库测试页可随时打开，密码留空即使用服务器 .env 配置。
+              当前账号角色：<strong id="meng_notice_role">-</strong>。三端账号相互独立：
+              前端使用平台用户账号（如 xiaoyu / 123456），
+              后端仅限管理员账号（如 mengmeng / 123456），
+              数据库使用 MySQL 账号（root，密码在服务器 .env 中配置）。
             </p>
             <div style="margin-top: 14px;">
               <button class="meng_btn meng_btn-ghost meng_btn-sm" type="button" id="meng_logout_btn">退出登录</button>
